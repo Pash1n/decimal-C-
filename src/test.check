@@ -15,13 +15,13 @@ ck_assert_int_eq(code, 0);
 
 #test s21_add_N2
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
-s21_decimal b = { {0, 0, 0, 0} };
+s21_decimal b = { {12346, 0, 0, 2149318656} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_add(a, b, &res);
-ck_assert_uint_eq(res.bits[0], 512345678u);
-ck_assert_uint_eq(res.bits[1], 0u);
-ck_assert_uint_eq(res.bits[2], 0u);
-ck_assert_uint_eq(res.bits[3], 2148007936u);
+ck_assert_uint_eq(res.bits[0], 2397057082u);
+ck_assert_uint_eq(res.bits[1], 3246108674u);
+ck_assert_uint_eq(res.bits[2], 2777431485u);
+ck_assert_uint_eq(res.bits[3], 2149318656u);
 ck_assert_int_eq(code, 0);
 
 #test s21_add_N3
@@ -37,6 +37,39 @@ ck_assert_int_eq(code, 0);
 
 #test s21_add_N4
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
+s21_decimal b = { {0, 0, 0, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_add(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 512345678u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_uint_eq(res.bits[3], 2148007936u);
+ck_assert_int_eq(code, 0);
+
+#test s21_add_N5
+s21_decimal a = { {512345678, 0, 0, 2148007936} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_add(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 268435451u);
+ck_assert_uint_eq(res.bits[1], 3653851405u);
+ck_assert_uint_eq(res.bits[2], 2147483579u);
+ck_assert_uint_eq(res.bits[3], 0u);
+ck_assert_int_eq(code, 0);
+
+#test s21_add_N6
+s21_decimal a = { {512345678, 0, 0, 2148007936} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_add(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 279935922u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_uint_eq(res.bits[3], 524288u);
+ck_assert_int_eq(code, 0);
+
+#test s21_add_N7
+s21_decimal a = { {512345678, 0, 0, 2148007936} };
 s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_add(a, b, &res);
@@ -46,7 +79,7 @@ ck_assert_uint_eq(res.bits[2], 259673112u);
 ck_assert_uint_eq(res.bits[3], 2149253120u);
 ck_assert_int_eq(code, 0);
 
-#test s21_add_N5
+#test s21_add_N8
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
 s21_decimal res = { {0, 0, 0, 0} };
@@ -57,16 +90,16 @@ ck_assert_uint_eq(res.bits[2], 4294967295u);
 ck_assert_uint_eq(res.bits[3], 0u);
 ck_assert_int_eq(code, 0);
 
-#test s21_add_N6
+#test s21_add_N9
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_add(a, b, &res);
 ck_assert_int_eq(code, 2);
 
-#test s21_add_N7
+#test s21_add_N10
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
-s21_decimal b = { {0, 0, 0, 0} };
+s21_decimal b = { {12346, 0, 0, 2149318656} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_add(a, b, &res);
 ck_assert_uint_eq(res.bits[0], 4294967295u);
@@ -75,7 +108,7 @@ ck_assert_uint_eq(res.bits[2], 4294967295u);
 ck_assert_uint_eq(res.bits[3], 131072u);
 ck_assert_int_eq(code, 0);
 
-#test s21_add_N8
+#test s21_add_N11
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
 s21_decimal b = { {0, 0, 0, 2147483648} };
 s21_decimal res = { {0, 0, 0, 0} };
@@ -86,7 +119,40 @@ ck_assert_uint_eq(res.bits[2], 4294967295u);
 ck_assert_uint_eq(res.bits[3], 131072u);
 ck_assert_int_eq(code, 0);
 
-#test s21_add_N9
+#test s21_add_N12
+s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
+s21_decimal b = { {0, 0, 0, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_add(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 4294967295u);
+ck_assert_uint_eq(res.bits[1], 4294967295u);
+ck_assert_uint_eq(res.bits[2], 4294967295u);
+ck_assert_uint_eq(res.bits[3], 131072u);
+ck_assert_int_eq(code, 0);
+
+#test s21_add_N13
+s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_add(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 955630223u);
+ck_assert_uint_eq(res.bits[1], 3482052713u);
+ck_assert_uint_eq(res.bits[2], 2190433252u);
+ck_assert_uint_eq(res.bits[3], 0u);
+ck_assert_int_eq(code, 0);
+
+#test s21_add_N14
+s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_add(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 2576980457u);
+ck_assert_uint_eq(res.bits[1], 2576980377u);
+ck_assert_uint_eq(res.bits[2], 429496729u);
+ck_assert_uint_eq(res.bits[3], 65536u);
+ck_assert_int_eq(code, 0);
+
+#test s21_add_N15
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
 s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
 s21_decimal res = { {0, 0, 0, 0} };
@@ -97,14 +163,14 @@ ck_assert_uint_eq(res.bits[2], 429496729u);
 ck_assert_uint_eq(res.bits[3], 65536u);
 ck_assert_int_eq(code, 0);
 
-#test s21_add_N10
+#test s21_add_N16
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_add(a, b, &res);
 ck_assert_int_eq(code, 1);
 
-#test s21_add_N11
+#test s21_add_N17
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 s21_decimal res = { {0, 0, 0, 0} };
@@ -115,9 +181,86 @@ ck_assert_uint_eq(res.bits[2], 4252017623u);
 ck_assert_uint_eq(res.bits[3], 2147483648u);
 ck_assert_int_eq(code, 0);
 
-#test s21_add_N12
-s21_decimal a = { {0, 0, 0, 0} };
+#test s21_add_N18
+s21_decimal a = { {12346, 0, 0, 2149318656} };
 s21_decimal b = { {0, 0, 0, 2147483648} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_add(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 12346u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_uint_eq(res.bits[3], 2149318656u);
+ck_assert_int_eq(code, 0);
+
+#test s21_add_N19
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {0, 0, 0, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_add(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 12346u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_uint_eq(res.bits[3], 2149318656u);
+ck_assert_int_eq(code, 0);
+
+#test s21_add_N20
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_add(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 268435456u);
+ck_assert_uint_eq(res.bits[1], 3653851405u);
+ck_assert_uint_eq(res.bits[2], 2147483579u);
+ck_assert_uint_eq(res.bits[3], 0u);
+ck_assert_int_eq(code, 0);
+
+#test s21_add_N21
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_add(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 536858566u);
+ck_assert_uint_eq(res.bits[1], 3012735514u);
+ck_assert_uint_eq(res.bits[2], 4294967159u);
+ck_assert_uint_eq(res.bits[3], 1835008u);
+ck_assert_int_eq(code, 0);
+
+#test s21_add_N22
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_add(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 89466136u);
+ck_assert_uint_eq(res.bits[1], 347537611u);
+ck_assert_uint_eq(res.bits[2], 180700362u);
+ck_assert_uint_eq(res.bits[3], 1835008u);
+ck_assert_int_eq(code, 0);
+
+#test s21_add_N23
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_add(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 4294967295u);
+ck_assert_uint_eq(res.bits[1], 4294967295u);
+ck_assert_uint_eq(res.bits[2], 4294967295u);
+ck_assert_uint_eq(res.bits[3], 0u);
+ck_assert_int_eq(code, 0);
+
+#test s21_add_N24
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_add(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 4294967295u);
+ck_assert_uint_eq(res.bits[1], 4294967295u);
+ck_assert_uint_eq(res.bits[2], 4294967295u);
+ck_assert_uint_eq(res.bits[3], 2147483648u);
+ck_assert_int_eq(code, 0);
+
+#test s21_add_N25
+s21_decimal a = { {0, 0, 0, 2147483648} };
+s21_decimal b = { {0, 0, 0, 0} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_add(a, b, &res);
 ck_assert_uint_eq(res.bits[0], 0u);
@@ -125,40 +268,29 @@ ck_assert_uint_eq(res.bits[1], 0u);
 ck_assert_uint_eq(res.bits[2], 0u);
 ck_assert_int_eq(code, 0);
 
-#test s21_add_N13
-s21_decimal a = { {0, 0, 0, 0} };
-s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
+#test s21_add_N26
+s21_decimal a = { {0, 0, 0, 2147483648} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_add(a, b, &res);
-ck_assert_uint_eq(res.bits[0], 1297438037u);
-ck_assert_uint_eq(res.bits[1], 893747220u);
-ck_assert_uint_eq(res.bits[2], 18070036u);
-ck_assert_uint_eq(res.bits[3], 1769472u);
-ck_assert_int_eq(code, 0);
-
-#test s21_add_N14
-s21_decimal a = { {0, 0, 0, 0} };
-s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
-s21_decimal res = { {0, 0, 0, 0} };
-int code = s21_add(a, b, &res);
-ck_assert_uint_eq(res.bits[0], 4294967295u);
-ck_assert_uint_eq(res.bits[1], 4294967295u);
-ck_assert_uint_eq(res.bits[2], 4294967295u);
+ck_assert_uint_eq(res.bits[0], 268435456u);
+ck_assert_uint_eq(res.bits[1], 3653851405u);
+ck_assert_uint_eq(res.bits[2], 2147483579u);
 ck_assert_uint_eq(res.bits[3], 0u);
 ck_assert_int_eq(code, 0);
 
-#test s21_add_N15
-s21_decimal a = { {0, 0, 0, 0} };
-s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
+#test s21_add_N27
+s21_decimal a = { {0, 0, 0, 2147483648} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_add(a, b, &res);
-ck_assert_uint_eq(res.bits[0], 4294967295u);
-ck_assert_uint_eq(res.bits[1], 4294967295u);
-ck_assert_uint_eq(res.bits[2], 4294967295u);
-ck_assert_uint_eq(res.bits[3], 2147483648u);
+ck_assert_uint_eq(res.bits[0], 7922816u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_uint_eq(res.bits[3], 393216u);
 ck_assert_int_eq(code, 0);
 
-#test s21_add_N16
+#test s21_add_N28
 s21_decimal a = { {0, 0, 0, 2147483648} };
 s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
 s21_decimal res = { {0, 0, 0, 0} };
@@ -169,7 +301,7 @@ ck_assert_uint_eq(res.bits[2], 18070036u);
 ck_assert_uint_eq(res.bits[3], 1769472u);
 ck_assert_int_eq(code, 0);
 
-#test s21_add_N17
+#test s21_add_N29
 s21_decimal a = { {0, 0, 0, 2147483648} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
 s21_decimal res = { {0, 0, 0, 0} };
@@ -180,7 +312,7 @@ ck_assert_uint_eq(res.bits[2], 4294967295u);
 ck_assert_uint_eq(res.bits[3], 0u);
 ck_assert_int_eq(code, 0);
 
-#test s21_add_N18
+#test s21_add_N30
 s21_decimal a = { {0, 0, 0, 2147483648} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 s21_decimal res = { {0, 0, 0, 0} };
@@ -191,7 +323,131 @@ ck_assert_uint_eq(res.bits[2], 4294967295u);
 ck_assert_uint_eq(res.bits[3], 2147483648u);
 ck_assert_int_eq(code, 0);
 
-#test s21_add_N19
+#test s21_add_N31
+s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_add(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 268435456u);
+ck_assert_uint_eq(res.bits[1], 3653851405u);
+ck_assert_uint_eq(res.bits[2], 2147483579u);
+ck_assert_uint_eq(res.bits[3], 0u);
+ck_assert_int_eq(code, 0);
+
+#test s21_add_N32
+s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_add(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 7922816u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_uint_eq(res.bits[3], 393216u);
+ck_assert_int_eq(code, 0);
+
+#test s21_add_N33
+s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_add(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 1297438037u);
+ck_assert_uint_eq(res.bits[1], 893747220u);
+ck_assert_uint_eq(res.bits[2], 18070036u);
+ck_assert_uint_eq(res.bits[3], 1769472u);
+ck_assert_int_eq(code, 0);
+
+#test s21_add_N34
+s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_add(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 4294967295u);
+ck_assert_uint_eq(res.bits[1], 4294967295u);
+ck_assert_uint_eq(res.bits[2], 4294967295u);
+ck_assert_uint_eq(res.bits[3], 0u);
+ck_assert_int_eq(code, 0);
+
+#test s21_add_N35
+s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_add(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 4294967295u);
+ck_assert_uint_eq(res.bits[1], 4294967295u);
+ck_assert_uint_eq(res.bits[2], 4294967295u);
+ck_assert_uint_eq(res.bits[3], 2147483648u);
+ck_assert_int_eq(code, 0);
+
+#test s21_add_N36
+s21_decimal a = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_add(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 268435464u);
+ck_assert_uint_eq(res.bits[1], 3653851405u);
+ck_assert_uint_eq(res.bits[2], 2147483579u);
+ck_assert_uint_eq(res.bits[3], 0u);
+ck_assert_int_eq(code, 0);
+
+#test s21_add_N37
+s21_decimal a = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_add(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 268435456u);
+ck_assert_uint_eq(res.bits[1], 3653851405u);
+ck_assert_uint_eq(res.bits[2], 2147483579u);
+ck_assert_uint_eq(res.bits[3], 0u);
+ck_assert_int_eq(code, 0);
+
+#test s21_add_N38
+s21_decimal a = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_add(a, b, &res);
+ck_assert_int_eq(code, 1);
+
+#test s21_add_N39
+s21_decimal a = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_add(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 4026531839u);
+ck_assert_uint_eq(res.bits[1], 641115890u);
+ck_assert_uint_eq(res.bits[2], 2147483716u);
+ck_assert_uint_eq(res.bits[3], 2147483648u);
+ck_assert_int_eq(code, 0);
+
+#test s21_add_N40
+s21_decimal a = { {7922816, 0, 0, 393216} };
+s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_add(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 492131669u);
+ck_assert_uint_eq(res.bits[1], 765524042u);
+ck_assert_uint_eq(res.bits[2], 447566752u);
+ck_assert_uint_eq(res.bits[3], 1769472u);
+ck_assert_int_eq(code, 0);
+
+#test s21_add_N41
+s21_decimal a = { {7922816, 0, 0, 393216} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_add(a, b, &res);
+ck_assert_int_eq(code, 1);
+
+#test s21_add_N42
+s21_decimal a = { {7922816, 0, 0, 393216} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_add(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 4294967287u);
+ck_assert_uint_eq(res.bits[1], 4294967295u);
+ck_assert_uint_eq(res.bits[2], 4294967295u);
+ck_assert_uint_eq(res.bits[3], 2147483648u);
+ck_assert_int_eq(code, 0);
+
+#test s21_add_N43
 s21_decimal a = { {1297438037, 893747220, 18070036, 1769472} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
 s21_decimal res = { {0, 0, 0, 0} };
@@ -202,7 +458,7 @@ ck_assert_uint_eq(res.bits[2], 4294967295u);
 ck_assert_uint_eq(res.bits[3], 0u);
 ck_assert_int_eq(code, 0);
 
-#test s21_add_N20
+#test s21_add_N44
 s21_decimal a = { {1297438037, 893747220, 18070036, 1769472} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 s21_decimal res = { {0, 0, 0, 0} };
@@ -213,7 +469,7 @@ ck_assert_uint_eq(res.bits[2], 4294967295u);
 ck_assert_uint_eq(res.bits[3], 2147483648u);
 ck_assert_int_eq(code, 0);
 
-#test s21_add_N21
+#test s21_add_N45
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 0} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 s21_decimal res = { {0, 0, 0, 0} };
@@ -223,7 +479,7 @@ ck_assert_uint_eq(res.bits[1], 0u);
 ck_assert_uint_eq(res.bits[2], 0u);
 ck_assert_int_eq(code, 0);
 
-#test s21_sub_N22
+#test s21_sub_N46
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 131072} };
 s21_decimal res = { {0, 0, 0, 0} };
@@ -234,18 +490,18 @@ ck_assert_uint_eq(res.bits[2], 429496729u);
 ck_assert_uint_eq(res.bits[3], 2147549184u);
 ck_assert_int_eq(code, 0);
 
-#test s21_sub_N23
+#test s21_sub_N47
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
-s21_decimal b = { {0, 0, 0, 0} };
+s21_decimal b = { {12346, 0, 0, 2149318656} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_sub(a, b, &res);
-ck_assert_uint_eq(res.bits[0], 512345678u);
-ck_assert_uint_eq(res.bits[1], 0u);
-ck_assert_uint_eq(res.bits[2], 0u);
-ck_assert_uint_eq(res.bits[3], 2148007936u);
+ck_assert_uint_eq(res.bits[0], 2397032390u);
+ck_assert_uint_eq(res.bits[1], 3246108674u);
+ck_assert_uint_eq(res.bits[2], 2777431485u);
+ck_assert_uint_eq(res.bits[3], 2149318656u);
 ck_assert_int_eq(code, 0);
 
-#test s21_sub_N24
+#test s21_sub_N48
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
 s21_decimal b = { {0, 0, 0, 2147483648} };
 s21_decimal res = { {0, 0, 0, 0} };
@@ -256,7 +512,40 @@ ck_assert_uint_eq(res.bits[2], 0u);
 ck_assert_uint_eq(res.bits[3], 2148007936u);
 ck_assert_int_eq(code, 0);
 
-#test s21_sub_N25
+#test s21_sub_N49
+s21_decimal a = { {512345678, 0, 0, 2148007936} };
+s21_decimal b = { {0, 0, 0, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_sub(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 512345678u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_uint_eq(res.bits[3], 2148007936u);
+ck_assert_int_eq(code, 0);
+
+#test s21_sub_N50
+s21_decimal a = { {512345678, 0, 0, 2148007936} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_sub(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 268435461u);
+ck_assert_uint_eq(res.bits[1], 3653851405u);
+ck_assert_uint_eq(res.bits[2], 2147483579u);
+ck_assert_uint_eq(res.bits[3], 2147483648u);
+ck_assert_int_eq(code, 0);
+
+#test s21_sub_N51
+s21_decimal a = { {512345678, 0, 0, 2148007936} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_sub(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 1304627278u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_uint_eq(res.bits[3], 2148007936u);
+ck_assert_int_eq(code, 0);
+
+#test s21_sub_N52
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
 s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
 s21_decimal res = { {0, 0, 0, 0} };
@@ -267,14 +556,14 @@ ck_assert_uint_eq(res.bits[2], 295813184u);
 ck_assert_uint_eq(res.bits[3], 2149253120u);
 ck_assert_int_eq(code, 0);
 
-#test s21_sub_N26
+#test s21_sub_N53
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_sub(a, b, &res);
 ck_assert_int_eq(code, 2);
 
-#test s21_sub_N27
+#test s21_sub_N54
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 s21_decimal res = { {0, 0, 0, 0} };
@@ -285,9 +574,9 @@ ck_assert_uint_eq(res.bits[2], 4294967295u);
 ck_assert_uint_eq(res.bits[3], 0u);
 ck_assert_int_eq(code, 0);
 
-#test s21_sub_N28
+#test s21_sub_N55
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
-s21_decimal b = { {0, 0, 0, 0} };
+s21_decimal b = { {12346, 0, 0, 2149318656} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_sub(a, b, &res);
 ck_assert_uint_eq(res.bits[0], 4294967295u);
@@ -296,7 +585,7 @@ ck_assert_uint_eq(res.bits[2], 4294967295u);
 ck_assert_uint_eq(res.bits[3], 131072u);
 ck_assert_int_eq(code, 0);
 
-#test s21_sub_N29
+#test s21_sub_N56
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
 s21_decimal b = { {0, 0, 0, 2147483648} };
 s21_decimal res = { {0, 0, 0, 0} };
@@ -307,7 +596,40 @@ ck_assert_uint_eq(res.bits[2], 4294967295u);
 ck_assert_uint_eq(res.bits[3], 131072u);
 ck_assert_int_eq(code, 0);
 
-#test s21_sub_N30
+#test s21_sub_N57
+s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
+s21_decimal b = { {0, 0, 0, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_sub(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 4294967295u);
+ck_assert_uint_eq(res.bits[1], 4294967295u);
+ck_assert_uint_eq(res.bits[2], 4294967295u);
+ck_assert_uint_eq(res.bits[3], 131072u);
+ck_assert_int_eq(code, 0);
+
+#test s21_sub_N58
+s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_sub(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 3876207985u);
+ck_assert_uint_eq(res.bits[1], 3825650096u);
+ck_assert_uint_eq(res.bits[2], 2104533906u);
+ck_assert_uint_eq(res.bits[3], 2147483648u);
+ck_assert_int_eq(code, 0);
+
+#test s21_sub_N59
+s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_sub(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 4294966503u);
+ck_assert_uint_eq(res.bits[1], 4294967295u);
+ck_assert_uint_eq(res.bits[2], 4294967295u);
+ck_assert_uint_eq(res.bits[3], 131072u);
+ck_assert_int_eq(code, 0);
+
+#test s21_sub_N60
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
 s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
 s21_decimal res = { {0, 0, 0, 0} };
@@ -318,7 +640,7 @@ ck_assert_uint_eq(res.bits[2], 4294967295u);
 ck_assert_uint_eq(res.bits[3], 131072u);
 ck_assert_int_eq(code, 0);
 
-#test s21_sub_N31
+#test s21_sub_N61
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
 s21_decimal res = { {0, 0, 0, 0} };
@@ -329,16 +651,93 @@ ck_assert_uint_eq(res.bits[2], 4252017623u);
 ck_assert_uint_eq(res.bits[3], 2147483648u);
 ck_assert_int_eq(code, 0);
 
-#test s21_sub_N32
+#test s21_sub_N62
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_sub(a, b, &res);
 ck_assert_int_eq(code, 1);
 
-#test s21_sub_N33
-s21_decimal a = { {0, 0, 0, 0} };
+#test s21_sub_N63
+s21_decimal a = { {12346, 0, 0, 2149318656} };
 s21_decimal b = { {0, 0, 0, 2147483648} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_sub(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 12346u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_uint_eq(res.bits[3], 2149318656u);
+ck_assert_int_eq(code, 0);
+
+#test s21_sub_N64
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {0, 0, 0, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_sub(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 12346u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_uint_eq(res.bits[3], 2149318656u);
+ck_assert_int_eq(code, 0);
+
+#test s21_sub_N65
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_sub(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 268435456u);
+ck_assert_uint_eq(res.bits[1], 3653851405u);
+ck_assert_uint_eq(res.bits[2], 2147483579u);
+ck_assert_uint_eq(res.bits[3], 2147483648u);
+ck_assert_int_eq(code, 0);
+
+#test s21_sub_N66
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_sub(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 536883258u);
+ck_assert_uint_eq(res.bits[1], 3012735514u);
+ck_assert_uint_eq(res.bits[2], 4294967159u);
+ck_assert_uint_eq(res.bits[3], 2149318656u);
+ck_assert_int_eq(code, 0);
+
+#test s21_sub_N67
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_sub(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 89490828u);
+ck_assert_uint_eq(res.bits[1], 347537611u);
+ck_assert_uint_eq(res.bits[2], 180700362u);
+ck_assert_uint_eq(res.bits[3], 2149318656u);
+ck_assert_int_eq(code, 0);
+
+#test s21_sub_N68
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_sub(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 4294967295u);
+ck_assert_uint_eq(res.bits[1], 4294967295u);
+ck_assert_uint_eq(res.bits[2], 4294967295u);
+ck_assert_uint_eq(res.bits[3], 2147483648u);
+ck_assert_int_eq(code, 0);
+
+#test s21_sub_N69
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_sub(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 4294967295u);
+ck_assert_uint_eq(res.bits[1], 4294967295u);
+ck_assert_uint_eq(res.bits[2], 4294967295u);
+ck_assert_uint_eq(res.bits[3], 0u);
+ck_assert_int_eq(code, 0);
+
+#test s21_sub_N70
+s21_decimal a = { {0, 0, 0, 2147483648} };
+s21_decimal b = { {0, 0, 0, 0} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_sub(a, b, &res);
 ck_assert_uint_eq(res.bits[0], 0u);
@@ -346,40 +745,29 @@ ck_assert_uint_eq(res.bits[1], 0u);
 ck_assert_uint_eq(res.bits[2], 0u);
 ck_assert_int_eq(code, 0);
 
-#test s21_sub_N34
-s21_decimal a = { {0, 0, 0, 0} };
-s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
+#test s21_sub_N71
+s21_decimal a = { {0, 0, 0, 2147483648} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_sub(a, b, &res);
-ck_assert_uint_eq(res.bits[0], 1297438037u);
-ck_assert_uint_eq(res.bits[1], 893747220u);
-ck_assert_uint_eq(res.bits[2], 18070036u);
-ck_assert_uint_eq(res.bits[3], 2149253120u);
-ck_assert_int_eq(code, 0);
-
-#test s21_sub_N35
-s21_decimal a = { {0, 0, 0, 0} };
-s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
-s21_decimal res = { {0, 0, 0, 0} };
-int code = s21_sub(a, b, &res);
-ck_assert_uint_eq(res.bits[0], 4294967295u);
-ck_assert_uint_eq(res.bits[1], 4294967295u);
-ck_assert_uint_eq(res.bits[2], 4294967295u);
+ck_assert_uint_eq(res.bits[0], 268435456u);
+ck_assert_uint_eq(res.bits[1], 3653851405u);
+ck_assert_uint_eq(res.bits[2], 2147483579u);
 ck_assert_uint_eq(res.bits[3], 2147483648u);
 ck_assert_int_eq(code, 0);
 
-#test s21_sub_N36
-s21_decimal a = { {0, 0, 0, 0} };
-s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
+#test s21_sub_N72
+s21_decimal a = { {0, 0, 0, 2147483648} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_sub(a, b, &res);
-ck_assert_uint_eq(res.bits[0], 4294967295u);
-ck_assert_uint_eq(res.bits[1], 4294967295u);
-ck_assert_uint_eq(res.bits[2], 4294967295u);
-ck_assert_uint_eq(res.bits[3], 0u);
+ck_assert_uint_eq(res.bits[0], 7922816u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_uint_eq(res.bits[3], 2147876864u);
 ck_assert_int_eq(code, 0);
 
-#test s21_sub_N37
+#test s21_sub_N73
 s21_decimal a = { {0, 0, 0, 2147483648} };
 s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
 s21_decimal res = { {0, 0, 0, 0} };
@@ -390,7 +778,7 @@ ck_assert_uint_eq(res.bits[2], 18070036u);
 ck_assert_uint_eq(res.bits[3], 2149253120u);
 ck_assert_int_eq(code, 0);
 
-#test s21_sub_N38
+#test s21_sub_N74
 s21_decimal a = { {0, 0, 0, 2147483648} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
 s21_decimal res = { {0, 0, 0, 0} };
@@ -401,7 +789,7 @@ ck_assert_uint_eq(res.bits[2], 4294967295u);
 ck_assert_uint_eq(res.bits[3], 2147483648u);
 ck_assert_int_eq(code, 0);
 
-#test s21_sub_N39
+#test s21_sub_N75
 s21_decimal a = { {0, 0, 0, 2147483648} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 s21_decimal res = { {0, 0, 0, 0} };
@@ -412,7 +800,131 @@ ck_assert_uint_eq(res.bits[2], 4294967295u);
 ck_assert_uint_eq(res.bits[3], 0u);
 ck_assert_int_eq(code, 0);
 
-#test s21_sub_N40
+#test s21_sub_N76
+s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_sub(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 268435456u);
+ck_assert_uint_eq(res.bits[1], 3653851405u);
+ck_assert_uint_eq(res.bits[2], 2147483579u);
+ck_assert_uint_eq(res.bits[3], 2147483648u);
+ck_assert_int_eq(code, 0);
+
+#test s21_sub_N77
+s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_sub(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 7922816u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_uint_eq(res.bits[3], 2147876864u);
+ck_assert_int_eq(code, 0);
+
+#test s21_sub_N78
+s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_sub(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 1297438037u);
+ck_assert_uint_eq(res.bits[1], 893747220u);
+ck_assert_uint_eq(res.bits[2], 18070036u);
+ck_assert_uint_eq(res.bits[3], 2149253120u);
+ck_assert_int_eq(code, 0);
+
+#test s21_sub_N79
+s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_sub(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 4294967295u);
+ck_assert_uint_eq(res.bits[1], 4294967295u);
+ck_assert_uint_eq(res.bits[2], 4294967295u);
+ck_assert_uint_eq(res.bits[3], 2147483648u);
+ck_assert_int_eq(code, 0);
+
+#test s21_sub_N80
+s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_sub(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 4294967295u);
+ck_assert_uint_eq(res.bits[1], 4294967295u);
+ck_assert_uint_eq(res.bits[2], 4294967295u);
+ck_assert_uint_eq(res.bits[3], 0u);
+ck_assert_int_eq(code, 0);
+
+#test s21_sub_N81
+s21_decimal a = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_sub(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 268435448u);
+ck_assert_uint_eq(res.bits[1], 3653851405u);
+ck_assert_uint_eq(res.bits[2], 2147483579u);
+ck_assert_uint_eq(res.bits[3], 0u);
+ck_assert_int_eq(code, 0);
+
+#test s21_sub_N82
+s21_decimal a = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_sub(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 268435456u);
+ck_assert_uint_eq(res.bits[1], 3653851405u);
+ck_assert_uint_eq(res.bits[2], 2147483579u);
+ck_assert_uint_eq(res.bits[3], 0u);
+ck_assert_int_eq(code, 0);
+
+#test s21_sub_N83
+s21_decimal a = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_sub(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 4026531839u);
+ck_assert_uint_eq(res.bits[1], 641115890u);
+ck_assert_uint_eq(res.bits[2], 2147483716u);
+ck_assert_uint_eq(res.bits[3], 2147483648u);
+ck_assert_int_eq(code, 0);
+
+#test s21_sub_N84
+s21_decimal a = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_sub(a, b, &res);
+ck_assert_int_eq(code, 1);
+
+#test s21_sub_N85
+s21_decimal a = { {7922816, 0, 0, 393216} };
+s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_sub(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 2192222891u);
+ck_assert_uint_eq(res.bits[1], 3272996897u);
+ck_assert_uint_eq(res.bits[2], 411426679u);
+ck_assert_uint_eq(res.bits[3], 1769472u);
+ck_assert_int_eq(code, 0);
+
+#test s21_sub_N86
+s21_decimal a = { {7922816, 0, 0, 393216} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_sub(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 4294967287u);
+ck_assert_uint_eq(res.bits[1], 4294967295u);
+ck_assert_uint_eq(res.bits[2], 4294967295u);
+ck_assert_uint_eq(res.bits[3], 2147483648u);
+ck_assert_int_eq(code, 0);
+
+#test s21_sub_N87
+s21_decimal a = { {7922816, 0, 0, 393216} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_sub(a, b, &res);
+ck_assert_int_eq(code, 1);
+
+#test s21_sub_N88
 s21_decimal a = { {1297438037, 893747220, 18070036, 1769472} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
 s21_decimal res = { {0, 0, 0, 0} };
@@ -423,7 +935,7 @@ ck_assert_uint_eq(res.bits[2], 4294967295u);
 ck_assert_uint_eq(res.bits[3], 2147483648u);
 ck_assert_int_eq(code, 0);
 
-#test s21_sub_N41
+#test s21_sub_N89
 s21_decimal a = { {1297438037, 893747220, 18070036, 1769472} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 s21_decimal res = { {0, 0, 0, 0} };
@@ -434,14 +946,14 @@ ck_assert_uint_eq(res.bits[2], 4294967295u);
 ck_assert_uint_eq(res.bits[3], 0u);
 ck_assert_int_eq(code, 0);
 
-#test s21_sub_N42
+#test s21_sub_N90
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 0} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_sub(a, b, &res);
 ck_assert_int_eq(code, 1);
 
-#test s21_mul_N43
+#test s21_mul_N91
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 131072} };
 s21_decimal res = { {0, 0, 0, 0} };
@@ -452,17 +964,18 @@ ck_assert_uint_eq(res.bits[2], 2200507931u);
 ck_assert_uint_eq(res.bits[3], 2147549184u);
 ck_assert_int_eq(code, 0);
 
-#test s21_mul_N44
+#test s21_mul_N92
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
-s21_decimal b = { {0, 0, 0, 0} };
+s21_decimal b = { {12346, 0, 0, 2149318656} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_mul(a, b, &res);
-ck_assert_uint_eq(res.bits[0], 0u);
+ck_assert_uint_eq(res.bits[0], 63254u);
 ck_assert_uint_eq(res.bits[1], 0u);
 ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_uint_eq(res.bits[3], 1835008u);
 ck_assert_int_eq(code, 0);
 
-#test s21_mul_N45
+#test s21_mul_N93
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
 s21_decimal b = { {0, 0, 0, 2147483648} };
 s21_decimal res = { {0, 0, 0, 0} };
@@ -472,7 +985,35 @@ ck_assert_uint_eq(res.bits[1], 0u);
 ck_assert_uint_eq(res.bits[2], 0u);
 ck_assert_int_eq(code, 0);
 
-#test s21_mul_N46
+#test s21_mul_N94
+s21_decimal a = { {512345678, 0, 0, 2148007936} };
+s21_decimal b = { {0, 0, 0, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_mul(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 0u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_int_eq(code, 0);
+
+#test s21_mul_N95
+s21_decimal a = { {512345678, 0, 0, 2148007936} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_mul(a, b, &res);
+ck_assert_int_eq(code, 2);
+
+#test s21_mul_N96
+s21_decimal a = { {512345678, 0, 0, 2148007936} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_mul(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 3994066688u);
+ck_assert_uint_eq(res.bits[1], 945110u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_uint_eq(res.bits[3], 2148401152u);
+ck_assert_int_eq(code, 0);
+
+#test s21_mul_N97
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
 s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
 s21_decimal res = { {0, 0, 0, 0} };
@@ -483,31 +1024,32 @@ ck_assert_uint_eq(res.bits[2], 92581049u);
 ck_assert_uint_eq(res.bits[3], 2149253120u);
 ck_assert_int_eq(code, 0);
 
-#test s21_mul_N47
+#test s21_mul_N98
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_mul(a, b, &res);
 ck_assert_int_eq(code, 2);
 
-#test s21_mul_N48
+#test s21_mul_N99
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_mul(a, b, &res);
 ck_assert_int_eq(code, 1);
 
-#test s21_mul_N49
+#test s21_mul_N100
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
-s21_decimal b = { {0, 0, 0, 0} };
+s21_decimal b = { {12346, 0, 0, 2149318656} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_mul(a, b, &res);
-ck_assert_uint_eq(res.bits[0], 0u);
-ck_assert_uint_eq(res.bits[1], 0u);
-ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_uint_eq(res.bits[0], 2196274476u);
+ck_assert_uint_eq(res.bits[1], 1564055290u);
+ck_assert_uint_eq(res.bits[2], 530256662u);
+ck_assert_uint_eq(res.bits[3], 2149122048u);
 ck_assert_int_eq(code, 0);
 
-#test s21_mul_N50
+#test s21_mul_N101
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
 s21_decimal b = { {0, 0, 0, 2147483648} };
 s21_decimal res = { {0, 0, 0, 0} };
@@ -517,7 +1059,35 @@ ck_assert_uint_eq(res.bits[1], 0u);
 ck_assert_uint_eq(res.bits[2], 0u);
 ck_assert_int_eq(code, 0);
 
-#test s21_mul_N51
+#test s21_mul_N102
+s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
+s21_decimal b = { {0, 0, 0, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_mul(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 0u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_int_eq(code, 0);
+
+#test s21_mul_N103
+s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_mul(a, b, &res);
+ck_assert_int_eq(code, 1);
+
+#test s21_mul_N104
+s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_mul(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 2607326898u);
+ck_assert_uint_eq(res.bits[1], 955860433u);
+ck_assert_uint_eq(res.bits[2], 3402823561u);
+ck_assert_uint_eq(res.bits[3], 65536u);
+ck_assert_int_eq(code, 0);
+
+#test s21_mul_N105
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
 s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
 s21_decimal res = { {0, 0, 0, 0} };
@@ -528,22 +1098,22 @@ ck_assert_uint_eq(res.bits[2], 1431655765u);
 ck_assert_uint_eq(res.bits[3], 131072u);
 ck_assert_int_eq(code, 0);
 
-#test s21_mul_N52
+#test s21_mul_N106
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_mul(a, b, &res);
 ck_assert_int_eq(code, 1);
 
-#test s21_mul_N53
+#test s21_mul_N107
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_mul(a, b, &res);
 ck_assert_int_eq(code, 2);
 
-#test s21_mul_N54
-s21_decimal a = { {0, 0, 0, 0} };
+#test s21_mul_N108
+s21_decimal a = { {12346, 0, 0, 2149318656} };
 s21_decimal b = { {0, 0, 0, 2147483648} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_mul(a, b, &res);
@@ -552,7 +1122,152 @@ ck_assert_uint_eq(res.bits[1], 0u);
 ck_assert_uint_eq(res.bits[2], 0u);
 ck_assert_int_eq(code, 0);
 
-#test s21_mul_N55
+#test s21_mul_N109
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {0, 0, 0, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_mul(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 0u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_int_eq(code, 0);
+
+#test s21_mul_N110
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_mul(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 1662902912u);
+ck_assert_uint_eq(res.bits[1], 11u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_uint_eq(res.bits[3], 2147876864u);
+ck_assert_int_eq(code, 0);
+
+#test s21_mul_N111
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_mul(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 97815u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_uint_eq(res.bits[3], 2149318656u);
+ck_assert_int_eq(code, 0);
+
+#test s21_mul_N112
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_mul(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 4115u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_uint_eq(res.bits[3], 2149318656u);
+ck_assert_int_eq(code, 0);
+
+#test s21_mul_N113
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_mul(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 2196274476u);
+ck_assert_uint_eq(res.bits[1], 1564055290u);
+ck_assert_uint_eq(res.bits[2], 530256662u);
+ck_assert_uint_eq(res.bits[3], 2148990976u);
+ck_assert_int_eq(code, 0);
+
+#test s21_mul_N114
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_mul(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 2196274476u);
+ck_assert_uint_eq(res.bits[1], 1564055290u);
+ck_assert_uint_eq(res.bits[2], 530256662u);
+ck_assert_uint_eq(res.bits[3], 1507328u);
+ck_assert_int_eq(code, 0);
+
+#test s21_mul_N115
+s21_decimal a = { {0, 0, 0, 2147483648} };
+s21_decimal b = { {0, 0, 0, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_mul(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 0u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_int_eq(code, 0);
+
+#test s21_mul_N116
+s21_decimal a = { {0, 0, 0, 2147483648} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_mul(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 0u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_int_eq(code, 0);
+
+#test s21_mul_N117
+s21_decimal a = { {0, 0, 0, 2147483648} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_mul(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 0u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_int_eq(code, 0);
+
+#test s21_mul_N118
+s21_decimal a = { {0, 0, 0, 2147483648} };
+s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_mul(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 0u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_int_eq(code, 0);
+
+#test s21_mul_N119
+s21_decimal a = { {0, 0, 0, 2147483648} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_mul(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 0u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_int_eq(code, 0);
+
+#test s21_mul_N120
+s21_decimal a = { {0, 0, 0, 2147483648} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_mul(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 0u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_int_eq(code, 0);
+
+#test s21_mul_N121
+s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_mul(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 0u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_int_eq(code, 0);
+
+#test s21_mul_N122
+s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_mul(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 0u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_int_eq(code, 0);
+
+#test s21_mul_N123
 s21_decimal a = { {0, 0, 0, 0} };
 s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
 s21_decimal res = { {0, 0, 0, 0} };
@@ -562,7 +1277,7 @@ ck_assert_uint_eq(res.bits[1], 0u);
 ck_assert_uint_eq(res.bits[2], 0u);
 ck_assert_int_eq(code, 0);
 
-#test s21_mul_N56
+#test s21_mul_N124
 s21_decimal a = { {0, 0, 0, 0} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
 s21_decimal res = { {0, 0, 0, 0} };
@@ -572,7 +1287,7 @@ ck_assert_uint_eq(res.bits[1], 0u);
 ck_assert_uint_eq(res.bits[2], 0u);
 ck_assert_int_eq(code, 0);
 
-#test s21_mul_N57
+#test s21_mul_N125
 s21_decimal a = { {0, 0, 0, 0} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 s21_decimal res = { {0, 0, 0, 0} };
@@ -582,37 +1297,64 @@ ck_assert_uint_eq(res.bits[1], 0u);
 ck_assert_uint_eq(res.bits[2], 0u);
 ck_assert_int_eq(code, 0);
 
-#test s21_mul_N58
-s21_decimal a = { {0, 0, 0, 2147483648} };
+#test s21_mul_N126
+s21_decimal a = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_mul(a, b, &res);
+ck_assert_int_eq(code, 1);
+
+#test s21_mul_N127
+s21_decimal a = { {268435456, 3653851405, 2147483579, 0} };
 s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_mul(a, b, &res);
-ck_assert_uint_eq(res.bits[0], 0u);
-ck_assert_uint_eq(res.bits[1], 0u);
-ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_uint_eq(res.bits[0], 89478472u);
+ck_assert_uint_eq(res.bits[1], 4081261999u);
+ck_assert_uint_eq(res.bits[2], 715827859u);
+ck_assert_uint_eq(res.bits[3], 0u);
 ck_assert_int_eq(code, 0);
 
-#test s21_mul_N59
-s21_decimal a = { {0, 0, 0, 2147483648} };
+#test s21_mul_N128
+s21_decimal a = { {268435456, 3653851405, 2147483579, 0} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_mul(a, b, &res);
-ck_assert_uint_eq(res.bits[0], 0u);
-ck_assert_uint_eq(res.bits[1], 0u);
-ck_assert_uint_eq(res.bits[2], 0u);
-ck_assert_int_eq(code, 0);
+ck_assert_int_eq(code, 1);
 
-#test s21_mul_N60
-s21_decimal a = { {0, 0, 0, 2147483648} };
+#test s21_mul_N129
+s21_decimal a = { {268435456, 3653851405, 2147483579, 0} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_mul(a, b, &res);
-ck_assert_uint_eq(res.bits[0], 0u);
-ck_assert_uint_eq(res.bits[1], 0u);
-ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_int_eq(code, 2);
+
+#test s21_mul_N130
+s21_decimal a = { {7922816, 0, 0, 393216} };
+s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_mul(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 2594876072u);
+ck_assert_uint_eq(res.bits[1], 4252226236u);
+ck_assert_uint_eq(res.bits[2], 143165571u);
+ck_assert_uint_eq(res.bits[3], 1769472u);
 ck_assert_int_eq(code, 0);
 
-#test s21_mul_N61
+#test s21_mul_N131
+s21_decimal a = { {7922816, 0, 0, 393216} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_mul(a, b, &res);
+ck_assert_int_eq(code, 1);
+
+#test s21_mul_N132
+s21_decimal a = { {7922816, 0, 0, 393216} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_mul(a, b, &res);
+ck_assert_int_eq(code, 2);
+
+#test s21_mul_N133
 s21_decimal a = { {1297438037, 893747220, 18070036, 1769472} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
 s21_decimal res = { {0, 0, 0, 0} };
@@ -623,7 +1365,7 @@ ck_assert_uint_eq(res.bits[2], 1431655765u);
 ck_assert_uint_eq(res.bits[3], 0u);
 ck_assert_int_eq(code, 0);
 
-#test s21_mul_N62
+#test s21_mul_N134
 s21_decimal a = { {1297438037, 893747220, 18070036, 1769472} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 s21_decimal res = { {0, 0, 0, 0} };
@@ -634,14 +1376,14 @@ ck_assert_uint_eq(res.bits[2], 1431655765u);
 ck_assert_uint_eq(res.bits[3], 2147483648u);
 ck_assert_int_eq(code, 0);
 
-#test s21_mul_N63
+#test s21_mul_N135
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 0} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_mul(a, b, &res);
 ck_assert_int_eq(code, 2);
 
-#test s21_div_N64
+#test s21_div_N136
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 131072} };
 s21_decimal res = { {0, 0, 0, 0} };
@@ -652,21 +1394,54 @@ ck_assert_uint_eq(res.bits[2], 0u);
 ck_assert_uint_eq(res.bits[3], 2149318656u);
 ck_assert_int_eq(code, 0);
 
-#test s21_div_N65
+#test s21_div_N137
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
-s21_decimal b = { {0, 0, 0, 0} };
+s21_decimal b = { {12346, 0, 0, 2149318656} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_div(a, b, &res);
-ck_assert_int_eq(code, 3);
+ck_assert_uint_eq(res.bits[0], 243555005u);
+ck_assert_uint_eq(res.bits[1], 977480277u);
+ck_assert_uint_eq(res.bits[2], 224966101u);
+ck_assert_uint_eq(res.bits[3], 196608u);
+ck_assert_int_eq(code, 0);
 
-#test s21_div_N66
+#test s21_div_N138
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
 s21_decimal b = { {0, 0, 0, 2147483648} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_div(a, b, &res);
 ck_assert_int_eq(code, 3);
 
-#test s21_div_N67
+#test s21_div_N139
+s21_decimal a = { {512345678, 0, 0, 2148007936} };
+s21_decimal b = { {0, 0, 0, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_div(a, b, &res);
+ck_assert_int_eq(code, 3);
+
+#test s21_div_N140
+s21_decimal a = { {512345678, 0, 0, 2148007936} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_div(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 1u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_uint_eq(res.bits[3], 2149318656u);
+ck_assert_int_eq(code, 0);
+
+#test s21_div_N141
+s21_decimal a = { {512345678, 0, 0, 2148007936} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_div(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 573513406u);
+ck_assert_uint_eq(res.bits[1], 2970827656u);
+ck_assert_uint_eq(res.bits[2], 350561149u);
+ck_assert_uint_eq(res.bits[3], 2149318656u);
+ck_assert_int_eq(code, 0);
+
+#test s21_div_N142
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
 s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
 s21_decimal res = { {0, 0, 0, 0} };
@@ -677,7 +1452,7 @@ ck_assert_uint_eq(res.bits[2], 833229445u);
 ck_assert_uint_eq(res.bits[3], 2149253120u);
 ck_assert_int_eq(code, 0);
 
-#test s21_div_N68
+#test s21_div_N143
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
 s21_decimal res = { {0, 0, 0, 0} };
@@ -688,7 +1463,7 @@ ck_assert_uint_eq(res.bits[2], 0u);
 ck_assert_uint_eq(res.bits[3], 2149318656u);
 ck_assert_int_eq(code, 0);
 
-#test s21_div_N69
+#test s21_div_N144
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 s21_decimal res = { {0, 0, 0, 0} };
@@ -699,21 +1474,50 @@ ck_assert_uint_eq(res.bits[2], 0u);
 ck_assert_uint_eq(res.bits[3], 1835008u);
 ck_assert_int_eq(code, 0);
 
-#test s21_div_N70
+#test s21_div_N145
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
-s21_decimal b = { {0, 0, 0, 0} };
+s21_decimal b = { {12346, 0, 0, 2149318656} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_div(a, b, &res);
-ck_assert_int_eq(code, 3);
+ck_assert_int_eq(code, 2);
 
-#test s21_div_N71
+#test s21_div_N146
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
 s21_decimal b = { {0, 0, 0, 2147483648} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_div(a, b, &res);
 ck_assert_int_eq(code, 3);
 
-#test s21_div_N72
+#test s21_div_N147
+s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
+s21_decimal b = { {0, 0, 0, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_div(a, b, &res);
+ck_assert_int_eq(code, 3);
+
+#test s21_div_N148
+s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_div(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 1436698028u);
+ck_assert_uint_eq(res.bits[1], 296013223u);
+ck_assert_uint_eq(res.bits[2], 10842022u);
+ck_assert_uint_eq(res.bits[3], 1835008u);
+ck_assert_int_eq(code, 0);
+
+#test s21_div_N149
+s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_div(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 2888522846u);
+ck_assert_uint_eq(res.bits[1], 1480066116u);
+ck_assert_uint_eq(res.bits[2], 54210110u);
+ck_assert_uint_eq(res.bits[3], 65536u);
+ck_assert_int_eq(code, 0);
+
+#test s21_div_N150
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
 s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
 s21_decimal res = { {0, 0, 0, 0} };
@@ -724,7 +1528,7 @@ ck_assert_uint_eq(res.bits[2], 1288490188u);
 ck_assert_uint_eq(res.bits[3], 65536u);
 ck_assert_int_eq(code, 0);
 
-#test s21_div_N73
+#test s21_div_N151
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
 s21_decimal res = { {0, 0, 0, 0} };
@@ -735,7 +1539,7 @@ ck_assert_uint_eq(res.bits[2], 0u);
 ck_assert_uint_eq(res.bits[3], 131072u);
 ck_assert_int_eq(code, 0);
 
-#test s21_div_N74
+#test s21_div_N152
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 s21_decimal res = { {0, 0, 0, 0} };
@@ -746,14 +1550,150 @@ ck_assert_uint_eq(res.bits[2], 0u);
 ck_assert_uint_eq(res.bits[3], 2147614720u);
 ck_assert_int_eq(code, 0);
 
-#test s21_div_N75
-s21_decimal a = { {0, 0, 0, 0} };
+#test s21_div_N153
+s21_decimal a = { {12346, 0, 0, 2149318656} };
 s21_decimal b = { {0, 0, 0, 2147483648} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_div(a, b, &res);
 ck_assert_int_eq(code, 3);
 
-#test s21_div_N76
+#test s21_div_N154
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {0, 0, 0, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_div(a, b, &res);
+ck_assert_int_eq(code, 3);
+
+#test s21_div_N155
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_div(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 0u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_int_eq(code, 0);
+
+#test s21_div_N156
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_div(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 1558u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_uint_eq(res.bits[3], 2149318656u);
+ck_assert_int_eq(code, 0);
+
+#test s21_div_N157
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_div(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 37038u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_uint_eq(res.bits[3], 2149318656u);
+ck_assert_int_eq(code, 0);
+
+#test s21_div_N158
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_div(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 0u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_int_eq(code, 0);
+
+#test s21_div_N159
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_div(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 0u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_int_eq(code, 0);
+
+#test s21_div_N160
+s21_decimal a = { {0, 0, 0, 2147483648} };
+s21_decimal b = { {0, 0, 0, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_div(a, b, &res);
+ck_assert_int_eq(code, 3);
+
+#test s21_div_N161
+s21_decimal a = { {0, 0, 0, 2147483648} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_div(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 0u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_int_eq(code, 0);
+
+#test s21_div_N162
+s21_decimal a = { {0, 0, 0, 2147483648} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_div(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 0u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_int_eq(code, 0);
+
+#test s21_div_N163
+s21_decimal a = { {0, 0, 0, 2147483648} };
+s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_div(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 0u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_int_eq(code, 0);
+
+#test s21_div_N164
+s21_decimal a = { {0, 0, 0, 2147483648} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_div(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 0u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_int_eq(code, 0);
+
+#test s21_div_N165
+s21_decimal a = { {0, 0, 0, 2147483648} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_div(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 0u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_int_eq(code, 0);
+
+#test s21_div_N166
+s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_div(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 0u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_int_eq(code, 0);
+
+#test s21_div_N167
+s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_div(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 0u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_int_eq(code, 0);
+
+#test s21_div_N168
 s21_decimal a = { {0, 0, 0, 0} };
 s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
 s21_decimal res = { {0, 0, 0, 0} };
@@ -763,7 +1703,7 @@ ck_assert_uint_eq(res.bits[1], 0u);
 ck_assert_uint_eq(res.bits[2], 0u);
 ck_assert_int_eq(code, 0);
 
-#test s21_div_N77
+#test s21_div_N169
 s21_decimal a = { {0, 0, 0, 0} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
 s21_decimal res = { {0, 0, 0, 0} };
@@ -773,7 +1713,7 @@ ck_assert_uint_eq(res.bits[1], 0u);
 ck_assert_uint_eq(res.bits[2], 0u);
 ck_assert_int_eq(code, 0);
 
-#test s21_div_N78
+#test s21_div_N170
 s21_decimal a = { {0, 0, 0, 0} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 s21_decimal res = { {0, 0, 0, 0} };
@@ -783,37 +1723,80 @@ ck_assert_uint_eq(res.bits[1], 0u);
 ck_assert_uint_eq(res.bits[2], 0u);
 ck_assert_int_eq(code, 0);
 
-#test s21_div_N79
-s21_decimal a = { {0, 0, 0, 2147483648} };
+#test s21_div_N171
+s21_decimal a = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_div(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 2281701376u);
+ck_assert_uint_eq(res.bits[1], 521306416u);
+ck_assert_uint_eq(res.bits[2], 271050543u);
+ck_assert_uint_eq(res.bits[3], 0u);
+ck_assert_int_eq(code, 0);
+
+#test s21_div_N172
+s21_decimal a = { {268435456, 3653851405, 2147483579, 0} };
 s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_div(a, b, &res);
-ck_assert_uint_eq(res.bits[0], 0u);
-ck_assert_uint_eq(res.bits[1], 0u);
-ck_assert_uint_eq(res.bits[2], 0u);
-ck_assert_int_eq(code, 0);
+ck_assert_int_eq(code, 1);
 
-#test s21_div_N80
-s21_decimal a = { {0, 0, 0, 2147483648} };
+#test s21_div_N173
+s21_decimal a = { {268435456, 3653851405, 2147483579, 0} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_div(a, b, &res);
-ck_assert_uint_eq(res.bits[0], 0u);
-ck_assert_uint_eq(res.bits[1], 0u);
-ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_uint_eq(res.bits[0], 394510644u);
+ck_assert_uint_eq(res.bits[1], 2232218014u);
+ck_assert_uint_eq(res.bits[2], 271050534u);
+ck_assert_uint_eq(res.bits[3], 1835008u);
 ck_assert_int_eq(code, 0);
 
-#test s21_div_N81
-s21_decimal a = { {0, 0, 0, 2147483648} };
+#test s21_div_N174
+s21_decimal a = { {268435456, 3653851405, 2147483579, 0} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_div(a, b, &res);
-ck_assert_uint_eq(res.bits[0], 0u);
-ck_assert_uint_eq(res.bits[1], 0u);
-ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_uint_eq(res.bits[0], 394510644u);
+ck_assert_uint_eq(res.bits[1], 2232218014u);
+ck_assert_uint_eq(res.bits[2], 271050534u);
+ck_assert_uint_eq(res.bits[3], 2149318656u);
 ck_assert_int_eq(code, 0);
 
-#test s21_div_N82
+#test s21_div_N175
+s21_decimal a = { {7922816, 0, 0, 393216} };
+s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_div(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 1879048216u);
+ck_assert_uint_eq(res.bits[1], 3910297761u);
+ck_assert_uint_eq(res.bits[2], 1288490147u);
+ck_assert_uint_eq(res.bits[3], 1769472u);
+ck_assert_int_eq(code, 0);
+
+#test s21_div_N176
+s21_decimal a = { {7922816, 0, 0, 393216} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_div(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 1u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_uint_eq(res.bits[3], 1835008u);
+ck_assert_int_eq(code, 0);
+
+#test s21_div_N177
+s21_decimal a = { {7922816, 0, 0, 393216} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_div(a, b, &res);
+ck_assert_uint_eq(res.bits[0], 1u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_uint_eq(res.bits[3], 2149318656u);
+ck_assert_int_eq(code, 0);
+
+#test s21_div_N178
 s21_decimal a = { {1297438037, 893747220, 18070036, 1769472} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
 s21_decimal res = { {0, 0, 0, 0} };
@@ -823,7 +1806,7 @@ ck_assert_uint_eq(res.bits[1], 0u);
 ck_assert_uint_eq(res.bits[2], 0u);
 ck_assert_int_eq(code, 0);
 
-#test s21_div_N83
+#test s21_div_N179
 s21_decimal a = { {1297438037, 893747220, 18070036, 1769472} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 s21_decimal res = { {0, 0, 0, 0} };
@@ -833,7 +1816,7 @@ ck_assert_uint_eq(res.bits[1], 0u);
 ck_assert_uint_eq(res.bits[2], 0u);
 ck_assert_int_eq(code, 0);
 
-#test s21_div_N84
+#test s21_div_N180
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 0} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 s21_decimal res = { {0, 0, 0, 0} };
@@ -852,7 +1835,7 @@ ck_assert_int_eq(code, 1);
 
 #test s21_is_less_N2
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
-s21_decimal b = { {0, 0, 0, 0} };
+s21_decimal b = { {12346, 0, 0, 2149318656} };
 int code = s21_is_less(a, b);
 ck_assert_int_eq(code, 1);
 
@@ -864,737 +1847,1601 @@ ck_assert_int_eq(code, 1);
 
 #test s21_is_less_N4
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
-s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
+s21_decimal b = { {0, 0, 0, 0} };
 int code = s21_is_less(a, b);
 ck_assert_int_eq(code, 1);
 
 #test s21_is_less_N5
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
-s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
 int code = s21_is_less(a, b);
 ck_assert_int_eq(code, 1);
 
 #test s21_is_less_N6
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
-s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
 int code = s21_is_less(a, b);
-ck_assert_int_eq(code, 0);
+ck_assert_int_eq(code, 1);
 
 #test s21_is_less_N7
-s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
-s21_decimal b = { {0, 0, 0, 0} };
+s21_decimal a = { {512345678, 0, 0, 2148007936} };
+s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
 int code = s21_is_less(a, b);
-ck_assert_int_eq(code, 0);
+ck_assert_int_eq(code, 1);
 
 #test s21_is_less_N8
-s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
-s21_decimal b = { {0, 0, 0, 2147483648} };
+s21_decimal a = { {512345678, 0, 0, 2148007936} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
 int code = s21_is_less(a, b);
-ck_assert_int_eq(code, 0);
+ck_assert_int_eq(code, 1);
 
 #test s21_is_less_N9
-s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
-s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
+s21_decimal a = { {512345678, 0, 0, 2148007936} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 int code = s21_is_less(a, b);
 ck_assert_int_eq(code, 0);
 
 #test s21_is_less_N10
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
-s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+s21_decimal b = { {12346, 0, 0, 2149318656} };
 int code = s21_is_less(a, b);
-ck_assert_int_eq(code, 1);
+ck_assert_int_eq(code, 0);
 
 #test s21_is_less_N11
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
-s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
+s21_decimal b = { {0, 0, 0, 2147483648} };
 int code = s21_is_less(a, b);
 ck_assert_int_eq(code, 0);
 
 #test s21_is_less_N12
-s21_decimal a = { {0, 0, 0, 0} };
-s21_decimal b = { {0, 0, 0, 2147483648} };
+s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
+s21_decimal b = { {0, 0, 0, 0} };
 int code = s21_is_less(a, b);
 ck_assert_int_eq(code, 0);
 
 #test s21_is_less_N13
-s21_decimal a = { {0, 0, 0, 0} };
-s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
+s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
 int code = s21_is_less(a, b);
 ck_assert_int_eq(code, 1);
 
 #test s21_is_less_N14
-s21_decimal a = { {0, 0, 0, 0} };
-s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
 int code = s21_is_less(a, b);
-ck_assert_int_eq(code, 1);
+ck_assert_int_eq(code, 0);
 
 #test s21_is_less_N15
-s21_decimal a = { {0, 0, 0, 0} };
-s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
+s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
+s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
 int code = s21_is_less(a, b);
 ck_assert_int_eq(code, 0);
 
 #test s21_is_less_N16
-s21_decimal a = { {0, 0, 0, 2147483648} };
-s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
+s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
 int code = s21_is_less(a, b);
 ck_assert_int_eq(code, 1);
 
 #test s21_is_less_N17
-s21_decimal a = { {0, 0, 0, 2147483648} };
-s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
-int code = s21_is_less(a, b);
-ck_assert_int_eq(code, 1);
-
-#test s21_is_less_N18
-s21_decimal a = { {0, 0, 0, 2147483648} };
+s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 int code = s21_is_less(a, b);
 ck_assert_int_eq(code, 0);
 
+#test s21_is_less_N18
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {0, 0, 0, 2147483648} };
+int code = s21_is_less(a, b);
+ck_assert_int_eq(code, 1);
+
 #test s21_is_less_N19
-s21_decimal a = { {1297438037, 893747220, 18070036, 1769472} };
-s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {0, 0, 0, 0} };
 int code = s21_is_less(a, b);
 ck_assert_int_eq(code, 1);
 
 #test s21_is_less_N20
-s21_decimal a = { {1297438037, 893747220, 18070036, 1769472} };
-s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
 int code = s21_is_less(a, b);
-ck_assert_int_eq(code, 0);
+ck_assert_int_eq(code, 1);
 
 #test s21_is_less_N21
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+int code = s21_is_less(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_less_N22
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
+int code = s21_is_less(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_less_N23
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+int code = s21_is_less(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_less_N24
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
+int code = s21_is_less(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_less_N25
+s21_decimal a = { {0, 0, 0, 2147483648} };
+s21_decimal b = { {0, 0, 0, 0} };
+int code = s21_is_less(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_less_N26
+s21_decimal a = { {0, 0, 0, 2147483648} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
+int code = s21_is_less(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_less_N27
+s21_decimal a = { {0, 0, 0, 2147483648} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+int code = s21_is_less(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_less_N28
+s21_decimal a = { {0, 0, 0, 2147483648} };
+s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
+int code = s21_is_less(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_less_N29
+s21_decimal a = { {0, 0, 0, 2147483648} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+int code = s21_is_less(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_less_N30
+s21_decimal a = { {0, 0, 0, 2147483648} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
+int code = s21_is_less(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_less_N31
+s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
+int code = s21_is_less(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_less_N32
+s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+int code = s21_is_less(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_less_N33
+s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
+int code = s21_is_less(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_less_N34
+s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+int code = s21_is_less(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_less_N35
+s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
+int code = s21_is_less(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_less_N36
+s21_decimal a = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+int code = s21_is_less(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_less_N37
+s21_decimal a = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
+int code = s21_is_less(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_less_N38
+s21_decimal a = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+int code = s21_is_less(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_less_N39
+s21_decimal a = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
+int code = s21_is_less(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_less_N40
+s21_decimal a = { {7922816, 0, 0, 393216} };
+s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
+int code = s21_is_less(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_less_N41
+s21_decimal a = { {7922816, 0, 0, 393216} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+int code = s21_is_less(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_less_N42
+s21_decimal a = { {7922816, 0, 0, 393216} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
+int code = s21_is_less(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_less_N43
+s21_decimal a = { {1297438037, 893747220, 18070036, 1769472} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+int code = s21_is_less(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_less_N44
+s21_decimal a = { {1297438037, 893747220, 18070036, 1769472} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
+int code = s21_is_less(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_less_N45
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 0} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 int code = s21_is_less(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_less_or_equal_N22
+#test s21_is_less_or_equal_N46
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 131072} };
 int code = s21_is_less_or_equal(a, b);
 ck_assert_int_eq(code, 1);
 
-#test s21_is_less_or_equal_N23
+#test s21_is_less_or_equal_N47
+s21_decimal a = { {512345678, 0, 0, 2148007936} };
+s21_decimal b = { {12346, 0, 0, 2149318656} };
+int code = s21_is_less_or_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_less_or_equal_N48
+s21_decimal a = { {512345678, 0, 0, 2148007936} };
+s21_decimal b = { {0, 0, 0, 2147483648} };
+int code = s21_is_less_or_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_less_or_equal_N49
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
 s21_decimal b = { {0, 0, 0, 0} };
 int code = s21_is_less_or_equal(a, b);
 ck_assert_int_eq(code, 1);
 
-#test s21_is_less_or_equal_N24
+#test s21_is_less_or_equal_N50
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
-s21_decimal b = { {0, 0, 0, 2147483648} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
 int code = s21_is_less_or_equal(a, b);
 ck_assert_int_eq(code, 1);
 
-#test s21_is_less_or_equal_N25
+#test s21_is_less_or_equal_N51
+s21_decimal a = { {512345678, 0, 0, 2148007936} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+int code = s21_is_less_or_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_less_or_equal_N52
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
 s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
 int code = s21_is_less_or_equal(a, b);
 ck_assert_int_eq(code, 1);
 
-#test s21_is_less_or_equal_N26
+#test s21_is_less_or_equal_N53
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
 int code = s21_is_less_or_equal(a, b);
 ck_assert_int_eq(code, 1);
 
-#test s21_is_less_or_equal_N27
+#test s21_is_less_or_equal_N54
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 int code = s21_is_less_or_equal(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_less_or_equal_N28
+#test s21_is_less_or_equal_N55
+s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
+s21_decimal b = { {12346, 0, 0, 2149318656} };
+int code = s21_is_less_or_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_less_or_equal_N56
+s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
+s21_decimal b = { {0, 0, 0, 2147483648} };
+int code = s21_is_less_or_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_less_or_equal_N57
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
 s21_decimal b = { {0, 0, 0, 0} };
 int code = s21_is_less_or_equal(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_less_or_equal_N29
+#test s21_is_less_or_equal_N58
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
+int code = s21_is_less_or_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_less_or_equal_N59
+s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+int code = s21_is_less_or_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_less_or_equal_N60
+s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
+s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
+int code = s21_is_less_or_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_less_or_equal_N61
+s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+int code = s21_is_less_or_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_less_or_equal_N62
+s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
+int code = s21_is_less_or_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_less_or_equal_N63
+s21_decimal a = { {12346, 0, 0, 2149318656} };
 s21_decimal b = { {0, 0, 0, 2147483648} };
 int code = s21_is_less_or_equal(a, b);
-ck_assert_int_eq(code, 0);
+ck_assert_int_eq(code, 1);
 
-#test s21_is_less_or_equal_N30
-s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
-s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
-int code = s21_is_less_or_equal(a, b);
-ck_assert_int_eq(code, 0);
-
-#test s21_is_less_or_equal_N31
-s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
-s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+#test s21_is_less_or_equal_N64
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {0, 0, 0, 0} };
 int code = s21_is_less_or_equal(a, b);
 ck_assert_int_eq(code, 1);
 
-#test s21_is_less_or_equal_N32
-s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
-s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
-int code = s21_is_less_or_equal(a, b);
-ck_assert_int_eq(code, 0);
-
-#test s21_is_less_or_equal_N33
-s21_decimal a = { {0, 0, 0, 0} };
-s21_decimal b = { {0, 0, 0, 2147483648} };
+#test s21_is_less_or_equal_N65
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
 int code = s21_is_less_or_equal(a, b);
 ck_assert_int_eq(code, 1);
 
-#test s21_is_less_or_equal_N34
-s21_decimal a = { {0, 0, 0, 0} };
+#test s21_is_less_or_equal_N66
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+int code = s21_is_less_or_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_less_or_equal_N67
+s21_decimal a = { {12346, 0, 0, 2149318656} };
 s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
 int code = s21_is_less_or_equal(a, b);
 ck_assert_int_eq(code, 1);
 
-#test s21_is_less_or_equal_N35
-s21_decimal a = { {0, 0, 0, 0} };
+#test s21_is_less_or_equal_N68
+s21_decimal a = { {12346, 0, 0, 2149318656} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
 int code = s21_is_less_or_equal(a, b);
 ck_assert_int_eq(code, 1);
 
-#test s21_is_less_or_equal_N36
-s21_decimal a = { {0, 0, 0, 0} };
+#test s21_is_less_or_equal_N69
+s21_decimal a = { {12346, 0, 0, 2149318656} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 int code = s21_is_less_or_equal(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_less_or_equal_N37
+#test s21_is_less_or_equal_N70
+s21_decimal a = { {0, 0, 0, 2147483648} };
+s21_decimal b = { {0, 0, 0, 0} };
+int code = s21_is_less_or_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_less_or_equal_N71
+s21_decimal a = { {0, 0, 0, 2147483648} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
+int code = s21_is_less_or_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_less_or_equal_N72
+s21_decimal a = { {0, 0, 0, 2147483648} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+int code = s21_is_less_or_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_less_or_equal_N73
 s21_decimal a = { {0, 0, 0, 2147483648} };
 s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
 int code = s21_is_less_or_equal(a, b);
 ck_assert_int_eq(code, 1);
 
-#test s21_is_less_or_equal_N38
+#test s21_is_less_or_equal_N74
 s21_decimal a = { {0, 0, 0, 2147483648} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
 int code = s21_is_less_or_equal(a, b);
 ck_assert_int_eq(code, 1);
 
-#test s21_is_less_or_equal_N39
+#test s21_is_less_or_equal_N75
 s21_decimal a = { {0, 0, 0, 2147483648} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 int code = s21_is_less_or_equal(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_less_or_equal_N40
+#test s21_is_less_or_equal_N76
+s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
+int code = s21_is_less_or_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_less_or_equal_N77
+s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+int code = s21_is_less_or_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_less_or_equal_N78
+s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
+int code = s21_is_less_or_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_less_or_equal_N79
+s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+int code = s21_is_less_or_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_less_or_equal_N80
+s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
+int code = s21_is_less_or_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_less_or_equal_N81
+s21_decimal a = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+int code = s21_is_less_or_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_less_or_equal_N82
+s21_decimal a = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
+int code = s21_is_less_or_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_less_or_equal_N83
+s21_decimal a = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+int code = s21_is_less_or_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_less_or_equal_N84
+s21_decimal a = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
+int code = s21_is_less_or_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_less_or_equal_N85
+s21_decimal a = { {7922816, 0, 0, 393216} };
+s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
+int code = s21_is_less_or_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_less_or_equal_N86
+s21_decimal a = { {7922816, 0, 0, 393216} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+int code = s21_is_less_or_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_less_or_equal_N87
+s21_decimal a = { {7922816, 0, 0, 393216} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
+int code = s21_is_less_or_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_less_or_equal_N88
 s21_decimal a = { {1297438037, 893747220, 18070036, 1769472} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
 int code = s21_is_less_or_equal(a, b);
 ck_assert_int_eq(code, 1);
 
-#test s21_is_less_or_equal_N41
+#test s21_is_less_or_equal_N89
 s21_decimal a = { {1297438037, 893747220, 18070036, 1769472} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 int code = s21_is_less_or_equal(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_less_or_equal_N42
+#test s21_is_less_or_equal_N90
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 0} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 int code = s21_is_less_or_equal(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_greater_N43
+#test s21_is_greater_N91
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 131072} };
 int code = s21_is_greater(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_greater_N44
+#test s21_is_greater_N92
+s21_decimal a = { {512345678, 0, 0, 2148007936} };
+s21_decimal b = { {12346, 0, 0, 2149318656} };
+int code = s21_is_greater(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_greater_N93
+s21_decimal a = { {512345678, 0, 0, 2148007936} };
+s21_decimal b = { {0, 0, 0, 2147483648} };
+int code = s21_is_greater(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_greater_N94
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
 s21_decimal b = { {0, 0, 0, 0} };
 int code = s21_is_greater(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_greater_N45
+#test s21_is_greater_N95
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
-s21_decimal b = { {0, 0, 0, 2147483648} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
 int code = s21_is_greater(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_greater_N46
+#test s21_is_greater_N96
+s21_decimal a = { {512345678, 0, 0, 2148007936} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+int code = s21_is_greater(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_greater_N97
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
 s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
 int code = s21_is_greater(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_greater_N47
+#test s21_is_greater_N98
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
 int code = s21_is_greater(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_greater_N48
+#test s21_is_greater_N99
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 int code = s21_is_greater(a, b);
 ck_assert_int_eq(code, 1);
 
-#test s21_is_greater_N49
+#test s21_is_greater_N100
+s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
+s21_decimal b = { {12346, 0, 0, 2149318656} };
+int code = s21_is_greater(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_greater_N101
+s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
+s21_decimal b = { {0, 0, 0, 2147483648} };
+int code = s21_is_greater(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_greater_N102
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
 s21_decimal b = { {0, 0, 0, 0} };
 int code = s21_is_greater(a, b);
 ck_assert_int_eq(code, 1);
 
-#test s21_is_greater_N50
+#test s21_is_greater_N103
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
+int code = s21_is_greater(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_greater_N104
+s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+int code = s21_is_greater(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_greater_N105
+s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
+s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
+int code = s21_is_greater(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_greater_N106
+s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+int code = s21_is_greater(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_greater_N107
+s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
+int code = s21_is_greater(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_greater_N108
+s21_decimal a = { {12346, 0, 0, 2149318656} };
 s21_decimal b = { {0, 0, 0, 2147483648} };
 int code = s21_is_greater(a, b);
-ck_assert_int_eq(code, 1);
+ck_assert_int_eq(code, 0);
 
-#test s21_is_greater_N51
-s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
-s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
-int code = s21_is_greater(a, b);
-ck_assert_int_eq(code, 1);
-
-#test s21_is_greater_N52
-s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
-s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+#test s21_is_greater_N109
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {0, 0, 0, 0} };
 int code = s21_is_greater(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_greater_N53
-s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
-s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
-int code = s21_is_greater(a, b);
-ck_assert_int_eq(code, 1);
-
-#test s21_is_greater_N54
-s21_decimal a = { {0, 0, 0, 0} };
-s21_decimal b = { {0, 0, 0, 2147483648} };
+#test s21_is_greater_N110
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
 int code = s21_is_greater(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_greater_N55
-s21_decimal a = { {0, 0, 0, 0} };
+#test s21_is_greater_N111
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+int code = s21_is_greater(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_greater_N112
+s21_decimal a = { {12346, 0, 0, 2149318656} };
 s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
 int code = s21_is_greater(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_greater_N56
-s21_decimal a = { {0, 0, 0, 0} };
+#test s21_is_greater_N113
+s21_decimal a = { {12346, 0, 0, 2149318656} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
 int code = s21_is_greater(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_greater_N57
-s21_decimal a = { {0, 0, 0, 0} };
+#test s21_is_greater_N114
+s21_decimal a = { {12346, 0, 0, 2149318656} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 int code = s21_is_greater(a, b);
 ck_assert_int_eq(code, 1);
 
-#test s21_is_greater_N58
+#test s21_is_greater_N115
+s21_decimal a = { {0, 0, 0, 2147483648} };
+s21_decimal b = { {0, 0, 0, 0} };
+int code = s21_is_greater(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_greater_N116
+s21_decimal a = { {0, 0, 0, 2147483648} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
+int code = s21_is_greater(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_greater_N117
+s21_decimal a = { {0, 0, 0, 2147483648} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+int code = s21_is_greater(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_greater_N118
 s21_decimal a = { {0, 0, 0, 2147483648} };
 s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
 int code = s21_is_greater(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_greater_N59
+#test s21_is_greater_N119
 s21_decimal a = { {0, 0, 0, 2147483648} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
 int code = s21_is_greater(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_greater_N60
+#test s21_is_greater_N120
 s21_decimal a = { {0, 0, 0, 2147483648} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 int code = s21_is_greater(a, b);
 ck_assert_int_eq(code, 1);
 
-#test s21_is_greater_N61
+#test s21_is_greater_N121
+s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
+int code = s21_is_greater(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_greater_N122
+s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+int code = s21_is_greater(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_greater_N123
+s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
+int code = s21_is_greater(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_greater_N124
+s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+int code = s21_is_greater(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_greater_N125
+s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
+int code = s21_is_greater(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_greater_N126
+s21_decimal a = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+int code = s21_is_greater(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_greater_N127
+s21_decimal a = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
+int code = s21_is_greater(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_greater_N128
+s21_decimal a = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+int code = s21_is_greater(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_greater_N129
+s21_decimal a = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
+int code = s21_is_greater(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_greater_N130
+s21_decimal a = { {7922816, 0, 0, 393216} };
+s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
+int code = s21_is_greater(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_greater_N131
+s21_decimal a = { {7922816, 0, 0, 393216} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+int code = s21_is_greater(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_greater_N132
+s21_decimal a = { {7922816, 0, 0, 393216} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
+int code = s21_is_greater(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_greater_N133
 s21_decimal a = { {1297438037, 893747220, 18070036, 1769472} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
 int code = s21_is_greater(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_greater_N62
+#test s21_is_greater_N134
 s21_decimal a = { {1297438037, 893747220, 18070036, 1769472} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 int code = s21_is_greater(a, b);
 ck_assert_int_eq(code, 1);
 
-#test s21_is_greater_N63
+#test s21_is_greater_N135
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 0} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 int code = s21_is_greater(a, b);
 ck_assert_int_eq(code, 1);
 
-#test s21_is_greater_or_equal_N64
+#test s21_is_greater_or_equal_N136
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 131072} };
 int code = s21_is_greater_or_equal(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_greater_or_equal_N65
+#test s21_is_greater_or_equal_N137
+s21_decimal a = { {512345678, 0, 0, 2148007936} };
+s21_decimal b = { {12346, 0, 0, 2149318656} };
+int code = s21_is_greater_or_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_greater_or_equal_N138
+s21_decimal a = { {512345678, 0, 0, 2148007936} };
+s21_decimal b = { {0, 0, 0, 2147483648} };
+int code = s21_is_greater_or_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_greater_or_equal_N139
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
 s21_decimal b = { {0, 0, 0, 0} };
 int code = s21_is_greater_or_equal(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_greater_or_equal_N66
+#test s21_is_greater_or_equal_N140
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
-s21_decimal b = { {0, 0, 0, 2147483648} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
 int code = s21_is_greater_or_equal(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_greater_or_equal_N67
+#test s21_is_greater_or_equal_N141
+s21_decimal a = { {512345678, 0, 0, 2148007936} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+int code = s21_is_greater_or_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_greater_or_equal_N142
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
 s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
 int code = s21_is_greater_or_equal(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_greater_or_equal_N68
+#test s21_is_greater_or_equal_N143
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
 int code = s21_is_greater_or_equal(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_greater_or_equal_N69
+#test s21_is_greater_or_equal_N144
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 int code = s21_is_greater_or_equal(a, b);
 ck_assert_int_eq(code, 1);
 
-#test s21_is_greater_or_equal_N70
+#test s21_is_greater_or_equal_N145
+s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
+s21_decimal b = { {12346, 0, 0, 2149318656} };
+int code = s21_is_greater_or_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_greater_or_equal_N146
+s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
+s21_decimal b = { {0, 0, 0, 2147483648} };
+int code = s21_is_greater_or_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_greater_or_equal_N147
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
 s21_decimal b = { {0, 0, 0, 0} };
 int code = s21_is_greater_or_equal(a, b);
 ck_assert_int_eq(code, 1);
 
-#test s21_is_greater_or_equal_N71
+#test s21_is_greater_or_equal_N148
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
+int code = s21_is_greater_or_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_greater_or_equal_N149
+s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+int code = s21_is_greater_or_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_greater_or_equal_N150
+s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
+s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
+int code = s21_is_greater_or_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_greater_or_equal_N151
+s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+int code = s21_is_greater_or_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_greater_or_equal_N152
+s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
+int code = s21_is_greater_or_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_greater_or_equal_N153
+s21_decimal a = { {12346, 0, 0, 2149318656} };
 s21_decimal b = { {0, 0, 0, 2147483648} };
 int code = s21_is_greater_or_equal(a, b);
-ck_assert_int_eq(code, 1);
+ck_assert_int_eq(code, 0);
 
-#test s21_is_greater_or_equal_N72
-s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
-s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
-int code = s21_is_greater_or_equal(a, b);
-ck_assert_int_eq(code, 1);
-
-#test s21_is_greater_or_equal_N73
-s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
-s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+#test s21_is_greater_or_equal_N154
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {0, 0, 0, 0} };
 int code = s21_is_greater_or_equal(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_greater_or_equal_N74
-s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
-s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
+#test s21_is_greater_or_equal_N155
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
 int code = s21_is_greater_or_equal(a, b);
-ck_assert_int_eq(code, 1);
+ck_assert_int_eq(code, 0);
 
-#test s21_is_greater_or_equal_N75
-s21_decimal a = { {0, 0, 0, 0} };
-s21_decimal b = { {0, 0, 0, 2147483648} };
+#test s21_is_greater_or_equal_N156
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
 int code = s21_is_greater_or_equal(a, b);
-ck_assert_int_eq(code, 1);
+ck_assert_int_eq(code, 0);
 
-#test s21_is_greater_or_equal_N76
-s21_decimal a = { {0, 0, 0, 0} };
+#test s21_is_greater_or_equal_N157
+s21_decimal a = { {12346, 0, 0, 2149318656} };
 s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
 int code = s21_is_greater_or_equal(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_greater_or_equal_N77
-s21_decimal a = { {0, 0, 0, 0} };
+#test s21_is_greater_or_equal_N158
+s21_decimal a = { {12346, 0, 0, 2149318656} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
 int code = s21_is_greater_or_equal(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_greater_or_equal_N78
-s21_decimal a = { {0, 0, 0, 0} };
+#test s21_is_greater_or_equal_N159
+s21_decimal a = { {12346, 0, 0, 2149318656} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 int code = s21_is_greater_or_equal(a, b);
 ck_assert_int_eq(code, 1);
 
-#test s21_is_greater_or_equal_N79
+#test s21_is_greater_or_equal_N160
+s21_decimal a = { {0, 0, 0, 2147483648} };
+s21_decimal b = { {0, 0, 0, 0} };
+int code = s21_is_greater_or_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_greater_or_equal_N161
+s21_decimal a = { {0, 0, 0, 2147483648} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
+int code = s21_is_greater_or_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_greater_or_equal_N162
+s21_decimal a = { {0, 0, 0, 2147483648} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+int code = s21_is_greater_or_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_greater_or_equal_N163
 s21_decimal a = { {0, 0, 0, 2147483648} };
 s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
 int code = s21_is_greater_or_equal(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_greater_or_equal_N80
+#test s21_is_greater_or_equal_N164
 s21_decimal a = { {0, 0, 0, 2147483648} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
 int code = s21_is_greater_or_equal(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_greater_or_equal_N81
+#test s21_is_greater_or_equal_N165
 s21_decimal a = { {0, 0, 0, 2147483648} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 int code = s21_is_greater_or_equal(a, b);
 ck_assert_int_eq(code, 1);
 
-#test s21_is_greater_or_equal_N82
+#test s21_is_greater_or_equal_N166
+s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
+int code = s21_is_greater_or_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_greater_or_equal_N167
+s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+int code = s21_is_greater_or_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_greater_or_equal_N168
+s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
+int code = s21_is_greater_or_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_greater_or_equal_N169
+s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+int code = s21_is_greater_or_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_greater_or_equal_N170
+s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
+int code = s21_is_greater_or_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_greater_or_equal_N171
+s21_decimal a = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+int code = s21_is_greater_or_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_greater_or_equal_N172
+s21_decimal a = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
+int code = s21_is_greater_or_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_greater_or_equal_N173
+s21_decimal a = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+int code = s21_is_greater_or_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_greater_or_equal_N174
+s21_decimal a = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
+int code = s21_is_greater_or_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_greater_or_equal_N175
+s21_decimal a = { {7922816, 0, 0, 393216} };
+s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
+int code = s21_is_greater_or_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_greater_or_equal_N176
+s21_decimal a = { {7922816, 0, 0, 393216} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+int code = s21_is_greater_or_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_greater_or_equal_N177
+s21_decimal a = { {7922816, 0, 0, 393216} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
+int code = s21_is_greater_or_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_greater_or_equal_N178
 s21_decimal a = { {1297438037, 893747220, 18070036, 1769472} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
 int code = s21_is_greater_or_equal(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_greater_or_equal_N83
+#test s21_is_greater_or_equal_N179
 s21_decimal a = { {1297438037, 893747220, 18070036, 1769472} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 int code = s21_is_greater_or_equal(a, b);
 ck_assert_int_eq(code, 1);
 
-#test s21_is_greater_or_equal_N84
+#test s21_is_greater_or_equal_N180
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 0} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 int code = s21_is_greater_or_equal(a, b);
 ck_assert_int_eq(code, 1);
 
-#test s21_is_equal_N85
+#test s21_is_equal_N181
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 131072} };
 int code = s21_is_equal(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_equal_N86
+#test s21_is_equal_N182
+s21_decimal a = { {512345678, 0, 0, 2148007936} };
+s21_decimal b = { {12346, 0, 0, 2149318656} };
+int code = s21_is_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_equal_N183
+s21_decimal a = { {512345678, 0, 0, 2148007936} };
+s21_decimal b = { {0, 0, 0, 2147483648} };
+int code = s21_is_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_equal_N184
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
 s21_decimal b = { {0, 0, 0, 0} };
 int code = s21_is_equal(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_equal_N87
+#test s21_is_equal_N185
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
-s21_decimal b = { {0, 0, 0, 2147483648} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
 int code = s21_is_equal(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_equal_N88
+#test s21_is_equal_N186
+s21_decimal a = { {512345678, 0, 0, 2148007936} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+int code = s21_is_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_equal_N187
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
 s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
 int code = s21_is_equal(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_equal_N89
+#test s21_is_equal_N188
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
 int code = s21_is_equal(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_equal_N90
+#test s21_is_equal_N189
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 int code = s21_is_equal(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_equal_N91
+#test s21_is_equal_N190
+s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
+s21_decimal b = { {12346, 0, 0, 2149318656} };
+int code = s21_is_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_equal_N191
+s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
+s21_decimal b = { {0, 0, 0, 2147483648} };
+int code = s21_is_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_equal_N192
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
 s21_decimal b = { {0, 0, 0, 0} };
 int code = s21_is_equal(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_equal_N92
+#test s21_is_equal_N193
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
-s21_decimal b = { {0, 0, 0, 2147483648} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
 int code = s21_is_equal(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_equal_N93
+#test s21_is_equal_N194
+s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+int code = s21_is_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_equal_N195
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
 s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
 int code = s21_is_equal(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_equal_N94
+#test s21_is_equal_N196
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
 int code = s21_is_equal(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_equal_N95
+#test s21_is_equal_N197
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 int code = s21_is_equal(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_equal_N96
-s21_decimal a = { {0, 0, 0, 0} };
+#test s21_is_equal_N198
+s21_decimal a = { {12346, 0, 0, 2149318656} };
 s21_decimal b = { {0, 0, 0, 2147483648} };
+int code = s21_is_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_equal_N199
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {0, 0, 0, 0} };
+int code = s21_is_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_equal_N200
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
+int code = s21_is_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_equal_N201
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+int code = s21_is_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_equal_N202
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
+int code = s21_is_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_equal_N203
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+int code = s21_is_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_equal_N204
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
+int code = s21_is_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_equal_N205
+s21_decimal a = { {0, 0, 0, 2147483648} };
+s21_decimal b = { {0, 0, 0, 0} };
 int code = s21_is_equal(a, b);
 ck_assert_int_eq(code, 1);
 
-#test s21_is_equal_N97
-s21_decimal a = { {0, 0, 0, 0} };
-s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
+#test s21_is_equal_N206
+s21_decimal a = { {0, 0, 0, 2147483648} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
 int code = s21_is_equal(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_equal_N98
-s21_decimal a = { {0, 0, 0, 0} };
-s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+#test s21_is_equal_N207
+s21_decimal a = { {0, 0, 0, 2147483648} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
 int code = s21_is_equal(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_equal_N99
-s21_decimal a = { {0, 0, 0, 0} };
-s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
-int code = s21_is_equal(a, b);
-ck_assert_int_eq(code, 0);
-
-#test s21_is_equal_N100
+#test s21_is_equal_N208
 s21_decimal a = { {0, 0, 0, 2147483648} };
 s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
 int code = s21_is_equal(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_equal_N101
+#test s21_is_equal_N209
 s21_decimal a = { {0, 0, 0, 2147483648} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
 int code = s21_is_equal(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_equal_N102
+#test s21_is_equal_N210
 s21_decimal a = { {0, 0, 0, 2147483648} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 int code = s21_is_equal(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_equal_N103
+#test s21_is_equal_N211
+s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
+int code = s21_is_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_equal_N212
+s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+int code = s21_is_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_equal_N213
+s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
+int code = s21_is_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_equal_N214
+s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+int code = s21_is_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_equal_N215
+s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
+int code = s21_is_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_equal_N216
+s21_decimal a = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+int code = s21_is_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_equal_N217
+s21_decimal a = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
+int code = s21_is_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_equal_N218
+s21_decimal a = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+int code = s21_is_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_equal_N219
+s21_decimal a = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
+int code = s21_is_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_equal_N220
+s21_decimal a = { {7922816, 0, 0, 393216} };
+s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
+int code = s21_is_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_equal_N221
+s21_decimal a = { {7922816, 0, 0, 393216} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+int code = s21_is_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_equal_N222
+s21_decimal a = { {7922816, 0, 0, 393216} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
+int code = s21_is_equal(a, b);
+ck_assert_int_eq(code, 0);
+
+#test s21_is_equal_N223
 s21_decimal a = { {1297438037, 893747220, 18070036, 1769472} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
 int code = s21_is_equal(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_equal_N104
+#test s21_is_equal_N224
 s21_decimal a = { {1297438037, 893747220, 18070036, 1769472} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 int code = s21_is_equal(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_equal_N105
+#test s21_is_equal_N225
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 0} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 int code = s21_is_equal(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_not_equal_N106
+#test s21_is_not_equal_N226
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 131072} };
 int code = s21_is_not_equal(a, b);
 ck_assert_int_eq(code, 1);
 
-#test s21_is_not_equal_N107
+#test s21_is_not_equal_N227
+s21_decimal a = { {512345678, 0, 0, 2148007936} };
+s21_decimal b = { {12346, 0, 0, 2149318656} };
+int code = s21_is_not_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_not_equal_N228
+s21_decimal a = { {512345678, 0, 0, 2148007936} };
+s21_decimal b = { {0, 0, 0, 2147483648} };
+int code = s21_is_not_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_not_equal_N229
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
 s21_decimal b = { {0, 0, 0, 0} };
 int code = s21_is_not_equal(a, b);
 ck_assert_int_eq(code, 1);
 
-#test s21_is_not_equal_N108
+#test s21_is_not_equal_N230
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
-s21_decimal b = { {0, 0, 0, 2147483648} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
 int code = s21_is_not_equal(a, b);
 ck_assert_int_eq(code, 1);
 
-#test s21_is_not_equal_N109
+#test s21_is_not_equal_N231
+s21_decimal a = { {512345678, 0, 0, 2148007936} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+int code = s21_is_not_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_not_equal_N232
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
 s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
 int code = s21_is_not_equal(a, b);
 ck_assert_int_eq(code, 1);
 
-#test s21_is_not_equal_N110
+#test s21_is_not_equal_N233
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
 int code = s21_is_not_equal(a, b);
 ck_assert_int_eq(code, 1);
 
-#test s21_is_not_equal_N111
+#test s21_is_not_equal_N234
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 int code = s21_is_not_equal(a, b);
 ck_assert_int_eq(code, 1);
 
-#test s21_is_not_equal_N112
+#test s21_is_not_equal_N235
+s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
+s21_decimal b = { {12346, 0, 0, 2149318656} };
+int code = s21_is_not_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_not_equal_N236
+s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
+s21_decimal b = { {0, 0, 0, 2147483648} };
+int code = s21_is_not_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_not_equal_N237
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
 s21_decimal b = { {0, 0, 0, 0} };
 int code = s21_is_not_equal(a, b);
 ck_assert_int_eq(code, 1);
 
-#test s21_is_not_equal_N113
+#test s21_is_not_equal_N238
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
-s21_decimal b = { {0, 0, 0, 2147483648} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
 int code = s21_is_not_equal(a, b);
 ck_assert_int_eq(code, 1);
 
-#test s21_is_not_equal_N114
+#test s21_is_not_equal_N239
+s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+int code = s21_is_not_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_not_equal_N240
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
 s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
 int code = s21_is_not_equal(a, b);
 ck_assert_int_eq(code, 1);
 
-#test s21_is_not_equal_N115
+#test s21_is_not_equal_N241
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
 int code = s21_is_not_equal(a, b);
 ck_assert_int_eq(code, 1);
 
-#test s21_is_not_equal_N116
+#test s21_is_not_equal_N242
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 int code = s21_is_not_equal(a, b);
 ck_assert_int_eq(code, 1);
 
-#test s21_is_not_equal_N117
-s21_decimal a = { {0, 0, 0, 0} };
+#test s21_is_not_equal_N243
+s21_decimal a = { {12346, 0, 0, 2149318656} };
 s21_decimal b = { {0, 0, 0, 2147483648} };
+int code = s21_is_not_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_not_equal_N244
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {0, 0, 0, 0} };
+int code = s21_is_not_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_not_equal_N245
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
+int code = s21_is_not_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_not_equal_N246
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+int code = s21_is_not_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_not_equal_N247
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
+int code = s21_is_not_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_not_equal_N248
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+int code = s21_is_not_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_not_equal_N249
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
+int code = s21_is_not_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_not_equal_N250
+s21_decimal a = { {0, 0, 0, 2147483648} };
+s21_decimal b = { {0, 0, 0, 0} };
 int code = s21_is_not_equal(a, b);
 ck_assert_int_eq(code, 0);
 
-#test s21_is_not_equal_N118
-s21_decimal a = { {0, 0, 0, 0} };
-s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
+#test s21_is_not_equal_N251
+s21_decimal a = { {0, 0, 0, 2147483648} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
 int code = s21_is_not_equal(a, b);
 ck_assert_int_eq(code, 1);
 
-#test s21_is_not_equal_N119
-s21_decimal a = { {0, 0, 0, 0} };
-s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+#test s21_is_not_equal_N252
+s21_decimal a = { {0, 0, 0, 2147483648} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
 int code = s21_is_not_equal(a, b);
 ck_assert_int_eq(code, 1);
 
-#test s21_is_not_equal_N120
-s21_decimal a = { {0, 0, 0, 0} };
-s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
-int code = s21_is_not_equal(a, b);
-ck_assert_int_eq(code, 1);
-
-#test s21_is_not_equal_N121
+#test s21_is_not_equal_N253
 s21_decimal a = { {0, 0, 0, 2147483648} };
 s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
 int code = s21_is_not_equal(a, b);
 ck_assert_int_eq(code, 1);
 
-#test s21_is_not_equal_N122
+#test s21_is_not_equal_N254
 s21_decimal a = { {0, 0, 0, 2147483648} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
 int code = s21_is_not_equal(a, b);
 ck_assert_int_eq(code, 1);
 
-#test s21_is_not_equal_N123
+#test s21_is_not_equal_N255
 s21_decimal a = { {0, 0, 0, 2147483648} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 int code = s21_is_not_equal(a, b);
 ck_assert_int_eq(code, 1);
 
-#test s21_is_not_equal_N124
+#test s21_is_not_equal_N256
+s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal b = { {268435456, 3653851405, 2147483579, 0} };
+int code = s21_is_not_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_not_equal_N257
+s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+int code = s21_is_not_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_not_equal_N258
+s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
+int code = s21_is_not_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_not_equal_N259
+s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+int code = s21_is_not_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_not_equal_N260
+s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
+int code = s21_is_not_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_not_equal_N261
+s21_decimal a = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal b = { {7922816, 0, 0, 393216} };
+int code = s21_is_not_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_not_equal_N262
+s21_decimal a = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
+int code = s21_is_not_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_not_equal_N263
+s21_decimal a = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+int code = s21_is_not_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_not_equal_N264
+s21_decimal a = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
+int code = s21_is_not_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_not_equal_N265
+s21_decimal a = { {7922816, 0, 0, 393216} };
+s21_decimal b = { {1297438037, 893747220, 18070036, 1769472} };
+int code = s21_is_not_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_not_equal_N266
+s21_decimal a = { {7922816, 0, 0, 393216} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
+int code = s21_is_not_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_not_equal_N267
+s21_decimal a = { {7922816, 0, 0, 393216} };
+s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
+int code = s21_is_not_equal(a, b);
+ck_assert_int_eq(code, 1);
+
+#test s21_is_not_equal_N268
 s21_decimal a = { {1297438037, 893747220, 18070036, 1769472} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 0} };
 int code = s21_is_not_equal(a, b);
 ck_assert_int_eq(code, 1);
 
-#test s21_is_not_equal_N125
+#test s21_is_not_equal_N269
 s21_decimal a = { {1297438037, 893747220, 18070036, 1769472} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 int code = s21_is_not_equal(a, b);
 ck_assert_int_eq(code, 1);
 
-#test s21_is_not_equal_N126
+#test s21_is_not_equal_N270
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 0} };
 s21_decimal b = { {4294967295, 4294967295, 4294967295, 2147483648} };
 int code = s21_is_not_equal(a, b);
@@ -1608,7 +3455,7 @@ ck_assert_int_eq(res, -5);
 ck_assert_int_eq(code, 0);
 
 #test decimal_to_int_N2
-s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal a = { {12346, 0, 0, 2149318656} };
 int res = 0;
 int code = s21_from_decimal_to_int(a, &res);
 ck_assert_int_eq(res, 0);
@@ -1622,62 +3469,97 @@ ck_assert_int_eq(res, 0);
 ck_assert_int_eq(code, 0);
 
 #test decimal_to_int_N4
+s21_decimal a = { {0, 0, 0, 0} };
+int res = 0;
+int code = s21_from_decimal_to_int(a, &res);
+ck_assert_int_eq(res, 0);
+ck_assert_int_eq(code, 0);
+
+#test decimal_to_int_N5
+s21_decimal a = { {7922816, 0, 0, 393216} };
+int res = 0;
+int code = s21_from_decimal_to_int(a, &res);
+ck_assert_int_eq(res, 7);
+ck_assert_int_eq(code, 0);
+
+#test decimal_to_int_N6
 s21_decimal a = { {1297438037, 893747220, 18070036, 1769472} };
 int res = 0;
 int code = s21_from_decimal_to_int(a, &res);
 ck_assert_int_eq(res, 0);
 ck_assert_int_eq(code, 0);
 
-#test decimal_to_float_N5
+#test decimal_to_float_N7
 s21_decimal a = { {5123457, 0, 0, 2147876864} };
 float res = 0;
 int code = s21_from_decimal_to_float(a, &res);
 ck_assert_float_eq(res, -5.123457);
 ck_assert_int_eq(code, 0);
 
-#test decimal_to_float_N6
+#test decimal_to_float_N8
 s21_decimal a = { {3355443200, 2564158059, 42949671, 0} };
 float res = 0;
 int code = s21_from_decimal_to_float(a, &res);
 ck_assert_float_eq(res, 7.922816e+26);
 ck_assert_int_eq(code, 0);
 
-#test decimal_to_float_N7
-s21_decimal a = { {0, 0, 0, 0} };
-float res = 0;
-int code = s21_from_decimal_to_float(a, &res);
-ck_assert_float_eq(res, 0);
-ck_assert_int_eq(code, 0);
-
-#test decimal_to_float_N8
-s21_decimal a = { {0, 0, 0, 0} };
-float res = 0;
-int code = s21_from_decimal_to_float(a, &res);
-ck_assert_float_eq(res, 0);
-ck_assert_int_eq(code, 0);
-
 #test decimal_to_float_N9
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+float res = 0;
+int code = s21_from_decimal_to_float(a, &res);
+ck_assert_float_eq(res, -1.2346e-24);
+ck_assert_int_eq(code, 0);
+
+#test decimal_to_float_N10
+s21_decimal a = { {0, 0, 0, 0} };
+float res = 0;
+int code = s21_from_decimal_to_float(a, &res);
+ck_assert_float_eq(res, 0);
+ck_assert_int_eq(code, 0);
+
+#test decimal_to_float_N11
+s21_decimal a = { {0, 0, 0, 0} };
+float res = 0;
+int code = s21_from_decimal_to_float(a, &res);
+ck_assert_float_eq(res, 0);
+ck_assert_int_eq(code, 0);
+
+#test decimal_to_float_N12
+s21_decimal a = { {268435456, 3653851405, 2147483579, 0} };
+float res = 0;
+int code = s21_from_decimal_to_float(a, &res);
+ck_assert_float_eq(res, 3.961408e+28);
+ck_assert_int_eq(code, 0);
+
+#test decimal_to_float_N13
+s21_decimal a = { {7922816, 0, 0, 393216} };
+float res = 0;
+int code = s21_from_decimal_to_float(a, &res);
+ck_assert_float_eq(res, 7.922816);
+ck_assert_int_eq(code, 0);
+
+#test decimal_to_float_N14
 s21_decimal a = { {3333333, 0, 0, 458752} };
 float res = 0;
 int code = s21_from_decimal_to_float(a, &res);
 ck_assert_float_eq(res, 0.3333333);
 ck_assert_int_eq(code, 0);
 
-#test decimal_to_float_N10
+#test decimal_to_float_N15
 s21_decimal a = { {536870912, 3012735514, 4294967159, 0} };
 float res = 0;
 int code = s21_from_decimal_to_float(a, &res);
 ck_assert_float_eq(res, 7.922816e+28);
 ck_assert_int_eq(code, 0);
 
-#test decimal_to_float_N11
+#test decimal_to_float_N16
 s21_decimal a = { {536870912, 3012735514, 4294967159, 2147483648} };
 float res = 0;
 int code = s21_from_decimal_to_float(a, &res);
 ck_assert_float_eq(res, -7.922816e+28);
 ck_assert_int_eq(code, 0);
 
-#test int_to_decimal_N12
+#test int_to_decimal_N17
 int a = -3;
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_from_int_to_decimal(a, &res);
@@ -1687,7 +3569,7 @@ ck_assert_uint_eq(res.bits[2], 0u);
 ck_assert_uint_eq(res.bits[3], 2147483648u);
 ck_assert_int_eq(code, 0);
 
-#test int_to_decimal_N13
+#test int_to_decimal_N18
 int a = -1;
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_from_int_to_decimal(a, &res);
@@ -1697,7 +3579,7 @@ ck_assert_uint_eq(res.bits[2], 0u);
 ck_assert_uint_eq(res.bits[3], 2147483648u);
 ck_assert_int_eq(code, 0);
 
-#test int_to_decimal_N14
+#test int_to_decimal_N19
 int a = -1;
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_from_int_to_decimal(a, &res);
@@ -1707,7 +3589,7 @@ ck_assert_uint_eq(res.bits[2], 0u);
 ck_assert_uint_eq(res.bits[3], 2147483648u);
 ck_assert_int_eq(code, 0);
 
-#test int_to_decimal_N15
+#test int_to_decimal_N20
 int a = 0;
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_from_int_to_decimal(a, &res);
@@ -1716,7 +3598,7 @@ ck_assert_uint_eq(res.bits[1], 0u);
 ck_assert_uint_eq(res.bits[2], 0u);
 ck_assert_int_eq(code, 0);
 
-#test int_to_decimal_N16
+#test int_to_decimal_N21
 int a = 1;
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_from_int_to_decimal(a, &res);
@@ -1726,7 +3608,7 @@ ck_assert_uint_eq(res.bits[2], 0u);
 ck_assert_uint_eq(res.bits[3], 0u);
 ck_assert_int_eq(code, 0);
 
-#test int_to_decimal_N17
+#test int_to_decimal_N22
 int a = 2147483647;
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_from_int_to_decimal(a, &res);
@@ -1736,7 +3618,7 @@ ck_assert_uint_eq(res.bits[2], 0u);
 ck_assert_uint_eq(res.bits[3], 0u);
 ck_assert_int_eq(code, 0);
 
-#test float_to_decimal_N18
+#test float_to_decimal_N23
 float a = -3.14;
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_from_float_to_decimal(a, &res);
@@ -1746,7 +3628,7 @@ ck_assert_uint_eq(res.bits[2], 0u);
 ck_assert_uint_eq(res.bits[3], 2147614720u);
 ck_assert_int_eq(code, 0);
 
-#test float_to_decimal_N19
+#test float_to_decimal_N24
 float a = -1.0;
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_from_float_to_decimal(a, &res);
@@ -1756,7 +3638,7 @@ ck_assert_uint_eq(res.bits[2], 0u);
 ck_assert_uint_eq(res.bits[3], 2147483648u);
 ck_assert_int_eq(code, 0);
 
-#test float_to_decimal_N20
+#test float_to_decimal_N25
 float a = -1.2345678;
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_from_float_to_decimal(a, &res);
@@ -1766,7 +3648,7 @@ ck_assert_uint_eq(res.bits[2], 0u);
 ck_assert_uint_eq(res.bits[3], 2147876864u);
 ck_assert_int_eq(code, 0);
 
-#test float_to_decimal_N21
+#test float_to_decimal_N26
 float a = -2147483648.0;
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_from_float_to_decimal(a, &res);
@@ -1776,7 +3658,7 @@ ck_assert_uint_eq(res.bits[2], 0u);
 ck_assert_uint_eq(res.bits[3], 2147483648u);
 ck_assert_int_eq(code, 0);
 
-#test float_to_decimal_N22
+#test float_to_decimal_N27
 float a = 0.0;
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_from_float_to_decimal(a, &res);
@@ -1785,7 +3667,7 @@ ck_assert_uint_eq(res.bits[1], 0u);
 ck_assert_uint_eq(res.bits[2], 0u);
 ck_assert_int_eq(code, 0);
 
-#test float_to_decimal_N23
+#test float_to_decimal_N28
 float a = 1.0;
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_from_float_to_decimal(a, &res);
@@ -1795,17 +3677,7 @@ ck_assert_uint_eq(res.bits[2], 0u);
 ck_assert_uint_eq(res.bits[3], 0u);
 ck_assert_int_eq(code, 0);
 
-#test float_to_decimal_N24
-float a = 2147483647.0;
-s21_decimal res = { {0, 0, 0, 0} };
-int code = s21_from_float_to_decimal(a, &res);
-ck_assert_uint_eq(res.bits[0], 2147484000u);
-ck_assert_uint_eq(res.bits[1], 0u);
-ck_assert_uint_eq(res.bits[2], 0u);
-ck_assert_uint_eq(res.bits[3], 0u);
-ck_assert_int_eq(code, 0);
-
-#test float_to_decimal_N25
+#test float_to_decimal_N29
 float a = 2147483647.0;
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_from_float_to_decimal(a, &res);
@@ -1836,12 +3708,13 @@ ck_assert_uint_eq(res.bits[3], 0u);
 ck_assert_int_eq(code, 0);
 
 #test s21_floor_N3
-s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal a = { {12346, 0, 0, 2149318656} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_floor(a, &res);
-ck_assert_uint_eq(res.bits[0], 0u);
+ck_assert_uint_eq(res.bits[0], 1u);
 ck_assert_uint_eq(res.bits[1], 0u);
 ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_uint_eq(res.bits[3], 2147483648u);
 ck_assert_int_eq(code, 0);
 
 #test s21_floor_N4
@@ -1854,7 +3727,7 @@ ck_assert_uint_eq(res.bits[2], 0u);
 ck_assert_int_eq(code, 0);
 
 #test s21_floor_N5
-s21_decimal a = { {1297438037, 893747220, 18070036, 1769472} };
+s21_decimal a = { {0, 0, 0, 0} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_floor(a, &res);
 ck_assert_uint_eq(res.bits[0], 0u);
@@ -1863,16 +3736,45 @@ ck_assert_uint_eq(res.bits[2], 0u);
 ck_assert_int_eq(code, 0);
 
 #test s21_floor_N6
-s21_decimal a = { {4294967295, 4294967295, 4294967295, 0} };
+s21_decimal a = { {268435456, 3653851405, 2147483579, 0} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_floor(a, &res);
-ck_assert_uint_eq(res.bits[0], 4294967295u);
-ck_assert_uint_eq(res.bits[1], 4294967295u);
-ck_assert_uint_eq(res.bits[2], 4294967295u);
+ck_assert_uint_eq(res.bits[0], 268435456u);
+ck_assert_uint_eq(res.bits[1], 3653851405u);
+ck_assert_uint_eq(res.bits[2], 2147483579u);
 ck_assert_uint_eq(res.bits[3], 0u);
 ck_assert_int_eq(code, 0);
 
 #test s21_floor_N7
+s21_decimal a = { {7922816, 0, 0, 393216} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_floor(a, &res);
+ck_assert_uint_eq(res.bits[0], 7u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_uint_eq(res.bits[3], 0u);
+ck_assert_int_eq(code, 0);
+
+#test s21_floor_N8
+s21_decimal a = { {1297438037, 893747220, 18070036, 1769472} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_floor(a, &res);
+ck_assert_uint_eq(res.bits[0], 0u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_int_eq(code, 0);
+
+#test s21_floor_N9
+s21_decimal a = { {4294967295, 4294967295, 4294967295, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_floor(a, &res);
+ck_assert_uint_eq(res.bits[0], 4294967295u);
+ck_assert_uint_eq(res.bits[1], 4294967295u);
+ck_assert_uint_eq(res.bits[2], 4294967295u);
+ck_assert_uint_eq(res.bits[3], 0u);
+ck_assert_int_eq(code, 0);
+
+#test s21_floor_N10
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 2147483648} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_floor(a, &res);
@@ -1882,7 +3784,7 @@ ck_assert_uint_eq(res.bits[2], 4294967295u);
 ck_assert_uint_eq(res.bits[3], 2147483648u);
 ck_assert_int_eq(code, 0);
 
-#test s21_round_N8
+#test s21_round_N11
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_round(a, &res);
@@ -1890,37 +3792,66 @@ ck_assert_uint_eq(res.bits[0], 5u);
 ck_assert_uint_eq(res.bits[1], 0u);
 ck_assert_uint_eq(res.bits[2], 0u);
 ck_assert_uint_eq(res.bits[3], 2147483648u);
-ck_assert_int_eq(code, 0);
-
-#test s21_round_N9
-s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
-s21_decimal res = { {0, 0, 0, 0} };
-int code = s21_round(a, &res);
-ck_assert_uint_eq(res.bits[0], 687194767u);
-ck_assert_uint_eq(res.bits[1], 4123168604u);
-ck_assert_uint_eq(res.bits[2], 42949672u);
-ck_assert_uint_eq(res.bits[3], 0u);
-ck_assert_int_eq(code, 0);
-
-#test s21_round_N10
-s21_decimal a = { {0, 0, 0, 0} };
-s21_decimal res = { {0, 0, 0, 0} };
-int code = s21_round(a, &res);
-ck_assert_uint_eq(res.bits[0], 0u);
-ck_assert_uint_eq(res.bits[1], 0u);
-ck_assert_uint_eq(res.bits[2], 0u);
-ck_assert_int_eq(code, 0);
-
-#test s21_round_N11
-s21_decimal a = { {0, 0, 0, 2147483648} };
-s21_decimal res = { {0, 0, 0, 0} };
-int code = s21_round(a, &res);
-ck_assert_uint_eq(res.bits[0], 0u);
-ck_assert_uint_eq(res.bits[1], 0u);
-ck_assert_uint_eq(res.bits[2], 0u);
 ck_assert_int_eq(code, 0);
 
 #test s21_round_N12
+s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_round(a, &res);
+ck_assert_uint_eq(res.bits[0], 687194767u);
+ck_assert_uint_eq(res.bits[1], 4123168604u);
+ck_assert_uint_eq(res.bits[2], 42949672u);
+ck_assert_uint_eq(res.bits[3], 0u);
+ck_assert_int_eq(code, 0);
+
+#test s21_round_N13
+s21_decimal a = { {12346, 0, 0, 2149318656} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_round(a, &res);
+ck_assert_uint_eq(res.bits[0], 0u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_int_eq(code, 0);
+
+#test s21_round_N14
+s21_decimal a = { {0, 0, 0, 2147483648} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_round(a, &res);
+ck_assert_uint_eq(res.bits[0], 0u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_int_eq(code, 0);
+
+#test s21_round_N15
+s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_round(a, &res);
+ck_assert_uint_eq(res.bits[0], 0u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_int_eq(code, 0);
+
+#test s21_round_N16
+s21_decimal a = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_round(a, &res);
+ck_assert_uint_eq(res.bits[0], 268435456u);
+ck_assert_uint_eq(res.bits[1], 3653851405u);
+ck_assert_uint_eq(res.bits[2], 2147483579u);
+ck_assert_uint_eq(res.bits[3], 0u);
+ck_assert_int_eq(code, 0);
+
+#test s21_round_N17
+s21_decimal a = { {7922816, 0, 0, 393216} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_round(a, &res);
+ck_assert_uint_eq(res.bits[0], 8u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_uint_eq(res.bits[3], 0u);
+ck_assert_int_eq(code, 0);
+
+#test s21_round_N18
 s21_decimal a = { {1297438037, 893747220, 18070036, 1769472} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_round(a, &res);
@@ -1929,7 +3860,7 @@ ck_assert_uint_eq(res.bits[1], 0u);
 ck_assert_uint_eq(res.bits[2], 0u);
 ck_assert_int_eq(code, 0);
 
-#test s21_round_N13
+#test s21_round_N19
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 0} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_round(a, &res);
@@ -1939,7 +3870,7 @@ ck_assert_uint_eq(res.bits[2], 4294967295u);
 ck_assert_uint_eq(res.bits[3], 0u);
 ck_assert_int_eq(code, 0);
 
-#test s21_round_N14
+#test s21_round_N20
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 2147483648} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_round(a, &res);
@@ -1949,7 +3880,7 @@ ck_assert_uint_eq(res.bits[2], 4294967295u);
 ck_assert_uint_eq(res.bits[3], 2147483648u);
 ck_assert_int_eq(code, 0);
 
-#test s21_truncate_N15
+#test s21_truncate_N21
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_truncate(a, &res);
@@ -1959,7 +3890,7 @@ ck_assert_uint_eq(res.bits[2], 0u);
 ck_assert_uint_eq(res.bits[3], 2147483648u);
 ck_assert_int_eq(code, 0);
 
-#test s21_truncate_N16
+#test s21_truncate_N22
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_truncate(a, &res);
@@ -1969,8 +3900,8 @@ ck_assert_uint_eq(res.bits[2], 42949672u);
 ck_assert_uint_eq(res.bits[3], 0u);
 ck_assert_int_eq(code, 0);
 
-#test s21_truncate_N17
-s21_decimal a = { {0, 0, 0, 0} };
+#test s21_truncate_N23
+s21_decimal a = { {12346, 0, 0, 2149318656} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_truncate(a, &res);
 ck_assert_uint_eq(res.bits[0], 0u);
@@ -1978,7 +3909,7 @@ ck_assert_uint_eq(res.bits[1], 0u);
 ck_assert_uint_eq(res.bits[2], 0u);
 ck_assert_int_eq(code, 0);
 
-#test s21_truncate_N18
+#test s21_truncate_N24
 s21_decimal a = { {0, 0, 0, 2147483648} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_truncate(a, &res);
@@ -1987,7 +3918,36 @@ ck_assert_uint_eq(res.bits[1], 0u);
 ck_assert_uint_eq(res.bits[2], 0u);
 ck_assert_int_eq(code, 0);
 
-#test s21_truncate_N19
+#test s21_truncate_N25
+s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_truncate(a, &res);
+ck_assert_uint_eq(res.bits[0], 0u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_int_eq(code, 0);
+
+#test s21_truncate_N26
+s21_decimal a = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_truncate(a, &res);
+ck_assert_uint_eq(res.bits[0], 268435456u);
+ck_assert_uint_eq(res.bits[1], 3653851405u);
+ck_assert_uint_eq(res.bits[2], 2147483579u);
+ck_assert_uint_eq(res.bits[3], 0u);
+ck_assert_int_eq(code, 0);
+
+#test s21_truncate_N27
+s21_decimal a = { {7922816, 0, 0, 393216} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_truncate(a, &res);
+ck_assert_uint_eq(res.bits[0], 7u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_uint_eq(res.bits[3], 0u);
+ck_assert_int_eq(code, 0);
+
+#test s21_truncate_N28
 s21_decimal a = { {1297438037, 893747220, 18070036, 1769472} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_truncate(a, &res);
@@ -1996,7 +3956,7 @@ ck_assert_uint_eq(res.bits[1], 0u);
 ck_assert_uint_eq(res.bits[2], 0u);
 ck_assert_int_eq(code, 0);
 
-#test s21_truncate_N20
+#test s21_truncate_N29
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 0} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_truncate(a, &res);
@@ -2006,7 +3966,7 @@ ck_assert_uint_eq(res.bits[2], 4294967295u);
 ck_assert_uint_eq(res.bits[3], 0u);
 ck_assert_int_eq(code, 0);
 
-#test s21_truncate_N21
+#test s21_truncate_N30
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 2147483648} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_truncate(a, &res);
@@ -2016,7 +3976,7 @@ ck_assert_uint_eq(res.bits[2], 4294967295u);
 ck_assert_uint_eq(res.bits[3], 2147483648u);
 ck_assert_int_eq(code, 0);
 
-#test s21_negate_N22
+#test s21_negate_N31
 s21_decimal a = { {512345678, 0, 0, 2148007936} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_negate(a, &res);
@@ -2026,7 +3986,7 @@ ck_assert_uint_eq(res.bits[2], 0u);
 ck_assert_uint_eq(res.bits[3], 524288u);
 ck_assert_int_eq(code, 0);
 
-#test s21_negate_N23
+#test s21_negate_N32
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 131072} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_negate(a, &res);
@@ -2036,16 +3996,17 @@ ck_assert_uint_eq(res.bits[2], 4294967295u);
 ck_assert_uint_eq(res.bits[3], 2147614720u);
 ck_assert_int_eq(code, 0);
 
-#test s21_negate_N24
-s21_decimal a = { {0, 0, 0, 0} };
+#test s21_negate_N33
+s21_decimal a = { {12346, 0, 0, 2149318656} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_negate(a, &res);
-ck_assert_uint_eq(res.bits[0], 0u);
+ck_assert_uint_eq(res.bits[0], 12346u);
 ck_assert_uint_eq(res.bits[1], 0u);
 ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_uint_eq(res.bits[3], 1835008u);
 ck_assert_int_eq(code, 0);
 
-#test s21_negate_N25
+#test s21_negate_N34
 s21_decimal a = { {0, 0, 0, 2147483648} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_negate(a, &res);
@@ -2054,7 +4015,36 @@ ck_assert_uint_eq(res.bits[1], 0u);
 ck_assert_uint_eq(res.bits[2], 0u);
 ck_assert_int_eq(code, 0);
 
-#test s21_negate_N26
+#test s21_negate_N35
+s21_decimal a = { {0, 0, 0, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_negate(a, &res);
+ck_assert_uint_eq(res.bits[0], 0u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_int_eq(code, 0);
+
+#test s21_negate_N36
+s21_decimal a = { {268435456, 3653851405, 2147483579, 0} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_negate(a, &res);
+ck_assert_uint_eq(res.bits[0], 268435456u);
+ck_assert_uint_eq(res.bits[1], 3653851405u);
+ck_assert_uint_eq(res.bits[2], 2147483579u);
+ck_assert_uint_eq(res.bits[3], 2147483648u);
+ck_assert_int_eq(code, 0);
+
+#test s21_negate_N37
+s21_decimal a = { {7922816, 0, 0, 393216} };
+s21_decimal res = { {0, 0, 0, 0} };
+int code = s21_negate(a, &res);
+ck_assert_uint_eq(res.bits[0], 7922816u);
+ck_assert_uint_eq(res.bits[1], 0u);
+ck_assert_uint_eq(res.bits[2], 0u);
+ck_assert_uint_eq(res.bits[3], 2147876864u);
+ck_assert_int_eq(code, 0);
+
+#test s21_negate_N38
 s21_decimal a = { {1297438037, 893747220, 18070036, 1769472} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_negate(a, &res);
@@ -2064,7 +4054,7 @@ ck_assert_uint_eq(res.bits[2], 18070036u);
 ck_assert_uint_eq(res.bits[3], 2149253120u);
 ck_assert_int_eq(code, 0);
 
-#test s21_negate_N27
+#test s21_negate_N39
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 0} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_negate(a, &res);
@@ -2074,7 +4064,7 @@ ck_assert_uint_eq(res.bits[2], 4294967295u);
 ck_assert_uint_eq(res.bits[3], 2147483648u);
 ck_assert_int_eq(code, 0);
 
-#test s21_negate_N28
+#test s21_negate_N40
 s21_decimal a = { {4294967295, 4294967295, 4294967295, 2147483648} };
 s21_decimal res = { {0, 0, 0, 0} };
 int code = s21_negate(a, &res);
