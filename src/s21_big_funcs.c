@@ -86,7 +86,6 @@ void normalization_big(s21_big_decimal *dec1, s21_big_decimal *dec2) {
 
 void pow_to_ten_big(s21_big_decimal *dec, int pow_count) {
   while (pow_count--) {
-    // mul_10_shift_big(dec);
     s21_big_decimal tmp_start = *dec;
     shift_left_big(&tmp_start, 3);
     shift_left_big(dec, 1);
@@ -185,7 +184,7 @@ s21_big_decimal big_bank_rounding(s21_big_decimal remainder,
   return num;
 }
 
-s21_big_decimal divide_by_ten(s21_big_decimal *result) {  // waw
+s21_big_decimal divide_by_ten(s21_big_decimal *result) {
   unsigned long long overflow = 0;
   s21_big_decimal res;
   null_big_decimal(&res);
@@ -198,7 +197,7 @@ s21_big_decimal divide_by_ten(s21_big_decimal *result) {  // waw
   return res;
 }
 
-int big_compare(s21_big_decimal num1, s21_big_decimal num2) {  // waw
+int big_compare(s21_big_decimal num1, s21_big_decimal num2) {
   if (get_scale_big(num1) != get_scale_big(num2)) {
     normalization_big(&num1, &num2);
   }
@@ -267,7 +266,6 @@ void div_96_big(s21_big_decimal value_1, s21_big_decimal value_2,
   *result = zero;
   *rem = zero;
   int shift = declen_big(value_1) - declen_big(value_2);
-  // printf("div_96_big: shift = %d\n", shift);
   s21_big_decimal divisor_shifted = shift_left_big_div(value_2, shift);
   s21_big_decimal dividend = value_1;
   for (int i = shift; i >= 0; i--) {
@@ -282,15 +280,15 @@ void div_96_big(s21_big_decimal value_1, s21_big_decimal value_2,
 }
 
 void mul_10_shift_big(s21_big_decimal *val) {
-  s21_big_decimal temp1 = shift_left_big_div(*val, 3);  // val * 8
-  s21_big_decimal temp2 = shift_left_big_div(*val, 1);  // val * 2
-  s21_add_big(temp1, temp2, val);                       // val = val * 10
+  s21_big_decimal temp1 = shift_left_big_div(*val, 3);
+  s21_big_decimal temp2 = shift_left_big_div(*val, 1);
+  s21_add_big(temp1, temp2, val);
 }
 
 s21_big_decimal shift_left_big_div(s21_big_decimal value, int shift) {
   s21_big_decimal result = {{0}};
   if (shift <= 0) return value;
-  if (shift >= 256) return result;  // все биты сдвинулись за пределы
+  if (shift >= 256) return result;
   int word_shift = shift / 32;
   int bit_shift = shift % 32;
   for (int i = 7; i >= word_shift; i--) {
@@ -301,7 +299,6 @@ s21_big_decimal shift_left_big_div(s21_big_decimal value, int shift) {
     }
     result.bits[i] = high_part | low_part;
   }
-  // Остальные слова слева обнуляем (они уже 0 из инициализации)
   return result;
 }
 
