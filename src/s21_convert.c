@@ -69,7 +69,6 @@ int s21_from_int_to_decimal(int src, s21_decimal *dst) {
 int s21_from_float_to_decimal(float src, s21_decimal *dst) {
   s21_error code = 0;
   if (dst) {
-    int zeros = 0;
     s21_big_decimal temp = {{0}};
     int scale = 0;
     int sign = src < 0;
@@ -81,34 +80,38 @@ int s21_from_float_to_decimal(float src, s21_decimal *dst) {
     sprintf(float_str, "%e", src);
     const char *scale_str = strchr(float_str, 'e') + 1;
     scale = 6 - strtol(scale_str, &end_ptr, 10);
-    code = scale > 33;
-    if (scale <= 0 && !code) {
-      zeros = scale * -1;
-      scale = 0;
-    }
-    for (int i = 0; i < 9 && !code; ++i) {
-      if (*float_str_ptr != '.' && *float_str_ptr != '-') {
-        *mantiss_ptr++ = *float_str_ptr;
+    if (scale < 35) {
+      int zeros = 0;
+      if (scale <= 0) {
+        zeros = scale * -1;
+        scale = 0;
       }
-      float_str_ptr++;
-    }
-    set_null_decimal(dst);
-    dst->bits[0] = strtol(mantiss, &end_ptr, 10);
-    if (scale > 28 && !code) {
-      decimal_to_big_decimal(*dst, &temp);
+      for (int i = 0; i < 9; ++i) {
+        if (*float_str_ptr != '.' && *float_str_ptr != '-') {
+          *mantiss_ptr++ = *float_str_ptr;
+        }
+        float_str_ptr++;
+      }
       set_null_decimal(dst);
-      set_scale_big(&temp, scale);
-      set_sign_big(&temp, scale);
-      code = code_round_error(temp, dst);
-    } else {
-      for (int i = 0; i < zeros && !code; ++i) {
-        code = mul_by_10(dst);
-      }
+      dst->bits[0] = strtol(mantiss, &end_ptr, 10);
+      if (scale > 28) {
+        decimal_to_big_decimal(*dst, &temp);
+        set_null_decimal(dst);
+        set_scale_big(&temp, scale);
+        set_sign_big(&temp, scale);
+        code = code_round_error(temp, dst);
+      } else {
+        for (int i = 0; i < zeros; ++i) {
+          code = mul_by_10(dst);
+        }
 
-      set_scale(dst, scale);
-      set_sign(dst, sign);
+        set_scale(dst, scale);
+        set_sign(dst, sign);
+      }
+      normalize_decimal(dst);
+    } else {
+      code = TOO_LARGE;
     }
-    normalize_decimal(dst);
   } else {
     code = WRONG_DECIMAL;
   }
